@@ -215,6 +215,49 @@
       gap: 18px;
     }
 
+    /* 실제 앱 화면 미리보기 갤러리 */
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .phone-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(27, 67, 50, 0.08);
+    }
+
+    .phone-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+
+    .phone-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .phone-caption {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 3px;
+    }
+
+    .phone-sub {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
     .feature-card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -405,6 +448,9 @@
       .step-list {
         grid-template-columns: 1fr;
       }
+      .screenshot-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
       .hero-card {
         padding: 32px 22px;
       }
@@ -422,6 +468,7 @@
     <div class="nav-inner">
       <a class="logo" href="./index.html">🌸 두번째 봄</a>
       <div class="nav-links">
+        <a href="#preview">앱 화면</a>
         <a href="#features">핵심 기능</a>
         <a href="#how-to-use">이용 안내</a>
         <a href="#privacy-promise">안심 보안</a>
@@ -449,11 +496,48 @@
           <span class="hero-tag">🛡️ AI 로맨스 스캠 가드</span>
         </div>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="#privacy-promise">안심 보안 정책 보기</a>
+          <a class="btn btn-gold" href="#preview">실제 앱 화면 보기</a>
           <a class="btn btn-outline-light" href="./privacy-policy.html">개인정보처리방침 확인</a>
         </div>
       </div>
     </div>
+
+    <!-- 실제 앱 화면 미리보기 -->
+    <section id="preview">
+      <h2 class="section-title">📱 두번째 봄 실제 앱 화면 미리보기</h2>
+      <p class="section-desc">돋보기 없이도 편안한 18pt+ 큰 글씨, 카카오·네이버 연령 확인, 순수 동네 모임 전용 ON/OFF 스위치를 직접 확인해 보세요.</p>
+
+      <div class="screenshot-grid">
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="./screenshots/01_login.png" alt="두번째 봄 카카오·네이버 간편 로그인 화면" loading="lazy" />
+          </div>
+          <div class="phone-caption">① 간편 로그인</div>
+          <div class="phone-sub">카카오·네이버 만 50세 이상 연령 확인</div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="./screenshots/02_onboarding.png" alt="두번째 봄 필수 가입 정보 및 지인 차단 화면" loading="lazy" />
+          </div>
+          <div class="phone-caption">② 필수 안심 인증</div>
+          <div class="phone-sub">연령·성별 잠금 및 연락처 지인 100% 차단</div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="./screenshots/03_feed.png" alt="두번째 봄 동네 인연 피드 화면" loading="lazy" />
+          </div>
+          <div class="phone-caption">③ 동네 인연 피드</div>
+          <div class="phone-sub">2단 얼굴 블러 보호 &amp; 싱글 인증 우선 노출</div>
+        </div>
+        <div class="phone-card">
+          <div class="phone-frame">
+            <img src="./screenshots/04_clubs.png" alt="두번째 봄 동네 취미 소모임 및 호감·채팅 ON/OFF 화면" loading="lazy" />
+          </div>
+          <div class="phone-caption">④ 순수 동네 모임</div>
+          <div class="phone-sub">호감·1:1채팅 ON/OFF 및 산책·차 소모임</div>
+        </div>
+      </div>
+    </section>
 
     <!-- 핵심 기능 -->
     <section id="features">

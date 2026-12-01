@@ -224,6 +224,15 @@
             channelKey,
             identityVerificationId,
             redirectUrl,
+            bypass: {
+              inicisUnified: {
+                // KG이니시스 통합인증 필수 파라미터 (Y=고객정보 사전고정, N=인증창에서 직접 입력/선택)
+                flgFixedUser: 'N',
+                // directAgency 미지정: 시니어가 카카오·네이버·토스·PASS 중 편한 수단 자유 선택
+                // FRGNDInfo: 'Y' (기본값 — 성별 정보 포함 수집)
+                FRGNDInfo: 'Y',
+              },
+            },
           });
 
           // 데스크톱/팝업 모드로 즉시 응답이 온 경우 처리
@@ -262,3 +271,4 @@
   </script>
 </body>
 </html>
+

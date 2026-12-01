@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>두번째 봄 — 휴대폰 안심 본인인증</title>
+  <script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+      background-color: #FAF7F2;
+      color: #1F2A24;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 440px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 32px 24px;
+      box-shadow: 0 12px 32px rgba(46, 79, 62, 0.08);
+      border: 1.5px solid #E8DFD3;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: #E8F2EC;
+      color: #2E4F3E;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+    .badge.test {
+      background: #FFF3DC;
+      color: #9A5B00;
+    }
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #2E4F3E;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    p {
+      font-size: 16px;
+      color: #546159;
+      line-height: 1.6;
+      margin-bottom: 24px;
+      word-break: keep-all;
+    }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 16px 20px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-block;
+      text-decoration: none;
+      transition: opacity 0.15s ease;
+    }
+    .btn-primary {
+      background: #2E4F3E;
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: #F2ECE3;
+      color: #2E4F3E;
+      margin-top: 10px;
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+    .status-box {
+      background: #FAF7F2;
+      border: 1px solid #E8DFD3;
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 14.5px;
+      color: #3E4D45;
+      margin-bottom: 20px;
+      line-height: 1.5;
+      text-align: left;
+    }
+    .status-box.error {
+      background: #FFF1F0;
+      border-color: #F5C2C0;
+      color: #9B2C2C;
+    }
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 4px solid #E3E9E5;
+      border-top-color: #2E4F3E;
+      border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+      margin: 0 auto 14px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div id="modeBadge" class="badge">🌸 두번째 봄 안심 본인인증</div>
+    <h1 id="title">휴대폰 본인인증을 준비하고 있습니다</h1>
+    <p id="desc">PASS · 카카오 · 네이버 · 토스 중 편한 방법으로<br />만 50세 이상 본인 확인을 안전하게 진행합니다.</p>
+
+    <div id="spinner" class="spinner"></div>
+    <div id="statusBox" class="status-box hidden"></div>
+
+    <button id="startBtn" class="btn btn-primary hidden" type="button">본인인증 창 열기</button>
+    <a id="returnBtn" class="btn btn-primary hidden" href="#">두번째 봄 앱으로 돌아가기</a>
+    <a id="cancelBtn" class="btn btn-secondary hidden" href="#">취소하고 앱으로 돌아가기</a>
+  </main>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const storeId = (params.get('storeId') || '').trim();
+      const channelKey = (params.get('channelKey') || '').trim();
+      const identityVerificationId = (params.get('identityVerificationId') || '').trim();
+      const mode = (params.get('mode') || 'test').trim().toLowerCase();
+      const appScheme = (params.get('appScheme') || 'com.utilabs.secondspring').trim();
+      const isDone = params.get('done') === '1';
+
+      const modeBadge = document.getElementById('modeBadge');
+      const titleEl = document.getElementById('title');
+      const descEl = document.getElementById('desc');
+      const spinnerEl = document.getElementById('spinner');
+      const statusBox = document.getElementById('statusBox');
+      const startBtn = document.getElementById('startBtn');
+      const returnBtn = document.getElementById('returnBtn');
+      const cancelBtn = document.getElementById('cancelBtn');
+
+      if (mode === 'test') {
+        modeBadge.textContent = '🧪 두번째 봄 본인인증 (포트원 테스트 모드)';
+        modeBadge.classList.add('test');
+      }
+
+      function buildAppCallbackUrl(status, id, code, message) {
+        const cb = new URLSearchParams();
+        cb.set('status', status);
+        if (id) cb.set('identityVerificationId', id);
+        if (code) cb.set('code', code);
+        if (message) cb.set('message', message);
+        return `${appScheme}://portone-callback?${cb.toString()}`;
+      }
+
+      function redirectToApp(url, heading, detail, isError) {
+        spinnerEl.classList.add('hidden');
+        startBtn.classList.add('hidden');
+        titleEl.textContent = heading;
+        descEl.textContent = detail;
+        statusBox.classList.remove('hidden');
+        if (isError) statusBox.classList.add('error');
+        statusBox.textContent = isError
+          ? `안내: ${detail}`
+          : '자동으로 앱으로 돌아가지 않으면 아래 초록색 버튼을 눌러주세요.';
+        returnBtn.href = url;
+        returnBtn.classList.remove('hidden');
+        cancelBtn.classList.add('hidden');
+        window.location.href = url;
+      }
+
+      // 1. 모바일 리디렉션 복귀(done=1) 처리
+      if (isDone) {
+        const returnedId = (params.get('identityVerificationId') || identityVerificationId || '').trim();
+        const errCode = (params.get('code') || '').trim();
+        const errMsg = (params.get('message') || '').trim();
+
+        if (errCode) {
+          const failUrl = buildAppCallbackUrl('failed', returnedId, errCode, errMsg || '본인인증이 취소되었거나 실패했습니다.');
+          redirectToApp(failUrl, '본인인증이 완료되지 않았습니다', errMsg || '앱으로 돌아가 다시 시도해 주세요.', true);
+          return;
+        }
+
+        const okUrl = buildAppCallbackUrl('success', returnedId, '', '');
+        redirectToApp(okUrl, '본인인증이 완료되었습니다!', '두번째 봄 앱으로 안전하게 돌아가는 중입니다...', false);
+        return;
+      }
+
+      // 2. 필수 파라미터 검증
+      if (!storeId || !channelKey || !identityVerificationId) {
+        const failUrl = buildAppCallbackUrl('failed', identityVerificationId, 'INVALID_PARAMS', '포트원 상점 ID 또는 채널 키가 누락되었습니다.');
+        redirectToApp(failUrl, '설정 값을 확인해 주세요', '포트원 Store ID 또는 Channel Key가 전달되지 않았습니다.', true);
+        return;
+      }
+
+      const cancelUrl = buildAppCallbackUrl('cancelled', identityVerificationId, 'USER_CANCELLED', '사용자가 본인인증을 취소했습니다.');
+      cancelBtn.href = cancelUrl;
+
+      async function launchPortOne() {
+        try {
+          if (typeof window.PortOne === 'undefined' || typeof window.PortOne.requestIdentityVerification !== 'function') {
+            throw new Error('포트원 SDK를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.');
+          }
+
+          spinnerEl.classList.remove('hidden');
+          startBtn.classList.add('hidden');
+          cancelBtn.classList.remove('hidden');
+          titleEl.textContent = '본인인증 창을 여는 중입니다...';
+
+          const redirectBase = `${window.location.origin}${window.location.pathname}`;
+          const redirectQuery = new URLSearchParams({
+            done: '1',
+            appScheme,
+            mode,
+            identityVerificationId,
+          });
+          const redirectUrl = `${redirectBase}?${redirectQuery.toString()}`;
+
+          const response = await window.PortOne.requestIdentityVerification({
+            storeId,
+            channelKey,
+            identityVerificationId,
+            redirectUrl,
+          });
+
+          // 데스크톱/팝업 모드로 즉시 응답이 온 경우 처리
+          if (response && response.code != null) {
+            const failUrl = buildAppCallbackUrl(
+              'failed',
+              response.identityVerificationId || identityVerificationId,
+              String(response.code),
+              String(response.message || '본인인증이 취소되었거나 실패했습니다.')
+            );
+            redirectToApp(failUrl, '본인인증이 완료되지 않았습니다', String(response.message || '다시 시도해 주세요.'), true);
+            return;
+          }
+
+          const verifiedId = (response && response.identityVerificationId) || identityVerificationId;
+          const okUrl = buildAppCallbackUrl('success', verifiedId, '', '');
+          redirectToApp(okUrl, '본인인증이 완료되었습니다!', '두번째 봄 앱으로 안전하게 돌아가는 중입니다...', false);
+        } catch (err) {
+          spinnerEl.classList.add('hidden');
+          startBtn.classList.remove('hidden');
+          cancelBtn.classList.remove('hidden');
+          titleEl.textContent = '아래 버튼을 눌러 본인인증을 시작해 주세요';
+          statusBox.classList.remove('hidden');
+          statusBox.classList.add('error');
+          statusBox.textContent = `안내: ${err && err.message ? err.message : String(err)}`;
+        }
+      }
+
+      startBtn.addEventListener('click', launchPortOne);
+
+      // 페이지 로드 직후 자동 실행 (팝업 차단 시 수동 버튼 자동 노출)
+      window.addEventListener('load', () => {
+        setTimeout(launchPortOne, 250);
+      });
+    })();
+  </script>
+</body>
+</html>

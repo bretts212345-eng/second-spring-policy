@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>두번째 봄 — 만 50세 이상 시니어 동네 모임 · 안심 소통 공간</title>
-  <meta name="description" content="아는 사람 걱정 없이, 우리 동네 두번째 봄. 연락처 양방향 지인 차단, 원터치 순수 모임 모드, 얼굴 부담 없는 시작까지 5070 액티브 시니어를 위한 품격 있는 동네 커뮤니티." />
-  <meta property="og:title" content="두번째 봄 — 만 50세 이상 시니어 동네 모임 · 안심 소통" />
-  <meta property="og:description" content="연락처 지인 100% 차단과 순수 모임 전용 모드로 부담 없이 취미를 나누는 5070 동네 커뮤니티" />
+  <meta name="description" content="나이 조작 불가! 통신사 본인확인(50세+ 출생연도 잠금)과 실시간 AI 스캠 가드, 양방향 지인 차단, 원터치 순수 모임 모드까지 5070 액티브 시니어를 위한 품격 있는 동네 커뮤니티." />
+  <meta property="og:title" content="두번째 봄 — 나이 조작·스캠 걱정 없는 5070 동네 모임" />
+  <meta property="og:description" content="단순 체크 가입이 아닌 통신사 50세+ 본인확인, 양방향 지인 차단, 원터치 순수 모임 모드로 안심하고 만나는 우리 동네 시니어 커뮤니티" />
   <meta property="og:image" content="https://secondspring.utilabs.pro/images/hero_spring_walk.jpg" />
   <meta property="og:url" content="https://secondspring.utilabs.pro/" />
   <link rel="icon" href="./images/app_icon.png" type="image/png" />
@@ -409,6 +409,183 @@
       font-size: 15px;
       color: var(--ink-muted);
       line-height: 1.6;
+    }
+
+    /* 1-B. 나이 조작·로맨스 스캠 원천 차단 핵심 차별화 섹션 */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .verify-card {
+      border-radius: var(--radius-lg);
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .verify-card.risk {
+      background: #FBF6F3;
+      border: 1px solid #E9D7CE;
+    }
+
+    .verify-card.safe {
+      background: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 22px 48px rgba(26, 58, 42, 0.18);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .verify-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+
+    .verify-card.risk .verify-badge {
+      background: #F4E1D9;
+      color: #9A3B28;
+    }
+
+    .verify-card.safe .verify-badge {
+      background: rgba(232, 207, 142, 0.2);
+      border: 1px solid rgba(232, 207, 142, 0.45);
+      color: #F0D99B;
+    }
+
+    .verify-card h3 {
+      font-size: clamp(22px, 2.5vw, 27px);
+      line-height: 1.38;
+      margin-bottom: 10px;
+    }
+
+    .verify-card.risk h3 {
+      color: #3E2722;
+    }
+
+    .verify-card.safe h3 {
+      color: #FFFFFF;
+    }
+
+    .verify-sub {
+      font-size: 15.5px;
+      line-height: 1.62;
+    }
+
+    .verify-card.risk .verify-sub {
+      color: #6E5852;
+    }
+
+    .verify-card.safe .verify-sub {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .verify-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .verify-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: 14px;
+    }
+
+    .verify-card.risk .verify-list li {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid #ECDCD4;
+    }
+
+    .verify-card.safe .verify-list li {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .verify-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .verify-card.risk .verify-mark {
+      background: #F4DDD4;
+      color: #9A3B28;
+    }
+
+    .verify-card.safe .verify-mark {
+      background: #E8CF8E;
+      color: #162B20;
+    }
+
+    .verify-list strong {
+      display: block;
+      font-size: 15.5px;
+      margin-bottom: 3px;
+    }
+
+    .verify-card.risk .verify-list strong {
+      color: #3B2621;
+    }
+
+    .verify-card.safe .verify-list strong {
+      color: #FFFFFF;
+    }
+
+    .verify-list span {
+      display: block;
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
+    .verify-card.risk .verify-list span {
+      color: #6B5650;
+    }
+
+    .verify-card.safe .verify-list span {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .verify-privacy-note {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: var(--gold-soft);
+      border: 1px solid #E5D6B2;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 14.5px;
+      color: #463A1F;
+      line-height: 1.58;
+    }
+
+    .verify-privacy-note svg {
+      width: 20px;
+      height: 20px;
+      color: var(--gold);
+      flex-shrink: 0;
     }
 
     /* 2. 에디토리얼 사진 + 스토리 스프레드 */
@@ -847,6 +1024,9 @@
       .empathy-grid {
         grid-template-columns: 1fr;
       }
+      .verify-grid {
+        grid-template-columns: 1fr;
+      }
       .spread {
         grid-template-columns: 1fr;
         gap: 32px;
@@ -911,7 +1091,7 @@
         <span class="brand-name">두번째 봄</span>
       </a>
       <nav class="nav-menu" aria-label="주요 메뉴">
-        <a href="#promise">왜 두번째 봄인가</a>
+        <a href="#verification">나이 조작·스캠 차단</a>
         <a href="#features">차별화된 안심 기능</a>
         <a href="#preview">앱 미리보기</a>
         <a href="#faq">자주 묻는 질문</a>
@@ -950,7 +1130,7 @@
           <div class="hero-meta">
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              만 50세+ 본인확인
+              나이 조작 불가 · 통신사 50세+ 본인확인
             </span>
             <span>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
@@ -1008,6 +1188,86 @@
             <p>취미·풍경 사진만으로 바로 입장할 수 있고, 얼굴 사진은 블러로 보호됩니다. 만 50세+ 본인확인·양방향 지인 차단·AI 스캠 가드가 함께 지킵니다.</p>
           </div>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1-B. 핵심 차별점: 나이 조작·로맨스 스캠 입구 원천 차단 -->
+  <section id="verification" class="block block-sand">
+    <div class="container">
+      <div class="section-head">
+        <span class="section-kicker">ZERO FAKE AGE · ANTI-SCAM</span>
+        <h2>“체크 한 번으로 60세?”<br />두번째 봄에서는 나이를 속일 수 없습니다</h2>
+        <p>가입 화면에서 본인이 직접 ‘60세’라고 누르기만 해도 승인되는 느슨한 구조는, 시니어를 노리는 사칭 계정과 로맨스 스캠의 가장 큰 통로가 됩니다. 두번째 봄은 입구부터 다릅니다.</p>
+      </div>
+
+      <div class="verify-grid">
+        <article class="verify-card risk">
+          <div>
+            <span class="verify-badge">기존 단순 체크 가입의 허점</span>
+            <h3>직접 “만 60세”라고 누르면<br />누구나 바로 가입 승인</h3>
+            <p class="verify-sub">본인이 입력한 나이를 그대로 믿는 구조에서는 사칭과 로맨스 스캠을 사전에 막을 수 없습니다.</p>
+          </div>
+          <ul class="verify-list">
+            <li>
+              <span class="verify-mark" aria-hidden="true">✕</span>
+              <div>
+                <strong>20~30대 사기 계정도 시니어인 척 즉시 입장</strong>
+                <span>출생연도를 임의로 선택해 가입할 수 있어, 연령을 속인 로맨스 스캠·투자 권유 조직이 쉽게 섞여듭니다.</span>
+              </div>
+            </li>
+            <li>
+              <span class="verify-mark" aria-hidden="true">✕</span>
+              <div>
+                <strong>신고로 정지돼도 몇 분 만에 재가입</strong>
+                <span>동일인 식별 장치가 없으면 다른 계정으로 다시 들어와 같은 어르신에게 반복 접근할 수 있습니다.</span>
+              </div>
+            </li>
+            <li>
+              <span class="verify-mark" aria-hidden="true">✕</span>
+              <div>
+                <strong>피해가 생긴 뒤에야 대응하는 사후 신고 의존</strong>
+                <span>이미 금전 피해나 불쾌한 일을 겪은 뒤에야 계정을 정지하는 뒷북 구조에 머뭅니다.</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+
+        <article class="verify-card safe">
+          <div>
+            <span class="verify-badge">두번째 봄 3중 실명 · 스캠 방어막</span>
+            <h3>통신사 본인확인으로 50세+ 검증,<br />입구부터 사칭·스캠을 차단합니다</h3>
+            <p class="verify-sub">단순 자기기입을 배제하고, 검증된 본인확인 정보와 실시간 AI 경보로 어르신만의 안전한 공간을 지킵니다.</p>
+          </div>
+          <ul class="verify-list">
+            <li>
+              <span class="verify-mark" aria-hidden="true">✓</span>
+              <div>
+                <strong>출생연도·성별 임의 입력 불가 (만 50세 미만 자동 차단)</strong>
+                <span>통신사 본인확인(PASS · 문자 인증)으로 검증된 실제 출생연도와 성별이 자동 잠금되어 나이를 속이거나 사후 수정할 수 없습니다.</span>
+              </div>
+            </li>
+            <li>
+              <span class="verify-mark" aria-hidden="true">✓</span>
+              <div>
+                <strong>1인 1계정 고유 식별값(CI)으로 불량 재가입 원천 봉쇄</strong>
+                <span>스캠·비매너로 정지된 이력이 있는 동일인은 다른 소셜 계정으로 다시 시도해도 입구에서 즉시 차단됩니다.</span>
+              </div>
+            </li>
+            <li>
+              <span class="verify-mark" aria-hidden="true">✓</span>
+              <div>
+                <strong>대화 중 실시간 AI 로맨스 스캠 · 금전 요구 경보 가드</strong>
+                <span>가입 이후에도 계좌번호·송금·코인/투자 권유·외부 메신저(카톡·라인 등) 이동 유도가 감지되면 즉시 안전 경보가 작동합니다.</span>
+              </div>
+            </li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="verify-privacy-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+        <span><strong>개인정보 안심 원칙:</strong> 본인확인 과정에서 전달되는 휴대폰 번호와 고유 식별값(CI)은 복원 불가능한 단방향 암호화(SHA-256) 해시로만 처리되며, 주민등록번호 원본은 서버에 일절 저장하지 않습니다.</span>
       </div>
     </div>
   </section>
@@ -1149,8 +1409,8 @@
             </tr>
             <tr>
               <td class="topic">연령 · 스캠 안전장치</td>
-              <td class="other">단순 자기기입 연령 또는 사후 신고에 의존</td>
-              <td class="ours">자체 휴대폰 본인확인(50세+) + AI 스캠 실시간 경보 + 안심 싱글 인증(v1.1 예정)</td>
+              <td class="other">가입 시 본인이 ‘60세’라고 직접 체크만 하면 승인되어 나이 조작·사칭·로맨스 스캠 유입에 취약</td>
+              <td class="ours">통신사 본인확인(50세+ 실제 출생연도 잠금 · CI 중복 차단) + 실시간 AI 로맨스 스캠 경보 + 안심 싱글 인증(v1.1 예정)</td>
             </tr>
           </tbody>
         </table>
@@ -1256,6 +1516,16 @@
 
       <div class="faq-list">
         <details class="faq-item" open>
+          <summary>
+            <span>다른 앱처럼 나이를 속여 20~30대나 로맨스 스캠 계정이 들어올 수 없나요?</span>
+            <span class="faq-plus">+</span>
+          </summary>
+          <div class="faq-answer">
+            들어올 수 없습니다. 두번째 봄은 본인이 직접 나이를 체크하는 방식을 쓰지 않고, 통신사 본인확인(PASS·문자 인증)으로 검증된 실제 출생연도와 성별을 잠금 적용합니다. 만 50세 미만(1977년생 이후)은 가입 단계에서 자동 차단되며, 정지 이력이 있는 불량 계정은 고유 식별값(CI) 대조로 재가입을 막고, 대화 중 금전·투자·외부 메신저 유도가 감지되면 AI 스캠 가드가 즉시 경고합니다.
+          </div>
+        </details>
+
+        <details class="faq-item">
           <summary>
             <span>처음 가입할 때 얼굴 사진을 꼭 올려야 하나요?</span>
             <span class="faq-plus">+</span>

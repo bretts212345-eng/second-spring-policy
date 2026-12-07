@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>두번째 봄 — 만 50세 이상 시니어 동네 모임 · 안심 소통 공간</title>
-  <meta name="description" content="나이 조작 불가! 통신사 본인확인(50세+ 출생연도 잠금)과 실시간 AI 스캠 가드, 양방향 지인 차단, 원터치 순수 모임 모드까지 5070 액티브 시니어를 위한 품격 있는 동네 커뮤니티." />
-  <meta property="og:title" content="두번째 봄 — 나이 조작·스캠 걱정 없는 5070 동네 모임" />
-  <meta property="og:description" content="단순 체크 가입이 아닌 통신사 50세+ 본인확인, 양방향 지인 차단, 원터치 순수 모임 모드로 안심하고 만나는 우리 동네 시니어 커뮤니티" />
+  <title>두번째 봄 — 만 50세 이상 시니어 동네 취미 모임 · 여가 커뮤니티</title>
+  <meta name="description" content="나이 조작 불가! 통신사 본인확인(50세+ 출생연도 잠금)과 실시간 AI 사칭·금융사기 경보, 양방향 지인 차단, 원터치 모임 전용 모드까지 5070 액티브 시니어를 위한 품격 있는 동네 취미·여가 커뮤니티." />
+  <meta property="og:title" content="두번째 봄 — 나이 조작·사칭 걱정 없는 5070 동네 취미 모임" />
+  <meta property="og:description" content="단순 체크 가입이 아닌 통신사 50세+ 본인확인, 양방향 지인 차단, 원터치 순수 모임 모드로 안심하고 취미를 나누는 우리 동네 시니어 커뮤니티" />
   <meta property="og:image" content="https://secondspring.utilabs.pro/images/hero_spring_walk.jpg" />
   <meta property="og:url" content="https://secondspring.utilabs.pro/" />
   <link rel="icon" href="./images/app_icon.png" type="image/png" />
@@ -817,7 +817,99 @@
       line-height: 1.55;
     }
 
-    /* 4-B. 실시간 동네 모임 후기 (Supabase 자동 연동) */
+    /* 4-B. 프로그램 및 이용 요금 안내 (결제·서비스 상세) */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .pricing-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .pricing-card.featured {
+      border: 1.8px solid var(--forest);
+      background: #F8FBF9;
+    }
+
+    .pricing-badge {
+      display: inline-flex;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--forest-soft);
+      color: var(--forest);
+    }
+
+    .pricing-card.featured .pricing-badge {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .pricing-card h3 {
+      font-size: 20px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .pricing-price {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--forest);
+      letter-spacing: -0.02em;
+    }
+
+    .pricing-price small {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin-left: 4px;
+    }
+
+    .pricing-desc {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.62;
+    }
+
+    .pricing-meta {
+      list-style: none;
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13.8px;
+      color: var(--ink);
+    }
+
+    .refund-box {
+      margin-top: 24px;
+      padding: 18px 22px;
+      border-radius: 16px;
+      background: var(--ivory);
+      border: 1px solid var(--line);
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+
+    .refund-box strong {
+      color: var(--forest);
+    }
+
+    /* 4-C. 실시간 동네 모임 후기 (Supabase 자동 연동) */
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -1143,6 +1235,9 @@
       .screens-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
       .reviews-grid {
         grid-template-columns: 1fr;
       }
@@ -1200,10 +1295,10 @@
         <span class="brand-name">두번째 봄</span>
       </a>
       <nav class="nav-menu" aria-label="주요 메뉴">
-        <a href="#verification">나이 조작·스캠 차단</a>
-        <a href="#features">차별화된 안심 기능</a>
+        <a href="#verification">본인확인·안전</a>
+        <a href="#features">안심 기능</a>
+        <a href="#programs">프로그램·요금</a>
         <a href="#reviews">모임 후기</a>
-        <a href="#faq">자주 묻는 질문</a>
         <a href="#recruit" class="nav-cta">초기 모임장 신청</a>
       </nav>
     </div>
@@ -1283,31 +1378,31 @@
           </div>
           <div class="empathy-answer">
             <strong>원터치 ‘순수 모임만 참여’ 모드</strong>
-            <p>버튼 하나로 1:1 호감과 개인 채팅을 완전히 꺼둘 수 있습니다. 내 마음이 준비될 때까지 동네 소모임에만 가볍게 참여하세요.</p>
+            <p>버튼 하나로 개인 알림과 개별 메시지 수신을 완전히 꺼둘 수 있습니다. 내 마음이 편할 때까지 동네 취미 소모임에만 가볍게 참여하세요.</p>
           </div>
         </article>
 
         <article class="empathy-card">
           <div>
             <p class="empathy-quote">“처음부터 얼굴 사진을 올리는 것도 부담스럽고, 혹시 사기 계정이 있을까 봐 늘 조심스러워요.”</p>
-            <p class="empathy-person">60세 · 안전한 시니어 소통을 찾던 회원님</p>
+            <p class="empathy-person">60세 · 안전한 시니어 커뮤니티를 찾던 회원님</p>
           </div>
           <div class="empathy-answer">
             <strong>얼굴 없이 시작 + 3중 안심 보호막</strong>
-            <p>얼굴 사진 없이 바로 입장해 동네 모임을 둘러볼 수 있고, 등록한 얼굴 사진은 블러로 보호됩니다. 만 50세+ 본인확인·양방향 지인 차단·AI 스캠 가드가 함께 지킵니다.</p>
+            <p>얼굴 사진 없이 바로 입장해 동네 모임을 둘러볼 수 있고, 등록한 얼굴 사진은 블러로 보호됩니다. 만 50세+ 본인확인·양방향 지인 차단·AI 금융사기 경보가 함께 지킵니다.</p>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 1-B. 핵심 차별점: 나이 조작·로맨스 스캠 입구 원천 차단 -->
+  <!-- 1-B. 핵심 차별점: 나이 조작·사칭 계정 입구 원천 차단 -->
   <section id="verification" class="block block-sand">
     <div class="container">
       <div class="section-head">
-        <span class="section-kicker">ZERO FAKE AGE · ANTI-SCAM</span>
+        <span class="section-kicker">VERIFIED 50+ COMMUNITY SAFETY</span>
         <h2>“체크 한 번으로 60세?”<br />두번째 봄에서는 나이를 속일 수 없습니다</h2>
-        <p>가입 화면에서 본인이 직접 ‘60세’라고 누르기만 해도 승인되는 느슨한 구조는, 시니어를 노리는 사칭 계정과 로맨스 스캠의 가장 큰 통로가 됩니다. 두번째 봄은 입구부터 다릅니다.</p>
+        <p>가입 화면에서 본인이 직접 ‘60세’라고 누르기만 해도 승인되는 느슨한 구조는, 시니어를 노리는 사칭 계정과 투자·금융 사기의 가장 큰 통로가 됩니다. 두번째 봄은 입구부터 다릅니다.</p>
       </div>
 
       <div class="verify-grid">
@@ -1315,14 +1410,14 @@
           <div>
             <span class="verify-badge">기존 단순 체크 가입의 허점</span>
             <h3>직접 “만 60세”라고 누르면<br />누구나 바로 가입 승인</h3>
-            <p class="verify-sub">본인이 입력한 나이를 그대로 믿는 구조에서는 사칭과 로맨스 스캠을 사전에 막을 수 없습니다.</p>
+            <p class="verify-sub">본인이 입력한 나이를 그대로 믿는 구조에서는 사칭 계정과 불법 영업 유입을 사전에 막을 수 없습니다.</p>
           </div>
           <ul class="verify-list">
             <li>
               <span class="verify-mark" aria-hidden="true">✕</span>
               <div>
                 <strong>20~30대 사기 계정도 시니어인 척 즉시 입장</strong>
-                <span>출생연도를 임의로 선택해 가입할 수 있어, 연령을 속인 로맨스 스캠·투자 권유 조직이 쉽게 섞여듭니다.</span>
+                <span>출생연도를 임의로 선택해 가입할 수 있어, 연령을 속인 피싱·투자 권유 조직이 쉽게 섞여듭니다.</span>
               </div>
             </li>
             <li>
@@ -1344,9 +1439,9 @@
 
         <article class="verify-card safe">
           <div>
-            <span class="verify-badge">두번째 봄 3중 실명 · 스캠 방어막</span>
-            <h3>통신사 본인확인으로 50세+ 검증,<br />입구부터 사칭·스캠을 차단합니다</h3>
-            <p class="verify-sub">단순 자기기입을 배제하고, 검증된 본인확인 정보와 실시간 AI 경보로 어르신만의 안전한 공간을 지킵니다.</p>
+            <span class="verify-badge">두번째 봄 3중 실명 · 안심 방어막</span>
+            <h3>통신사 본인확인으로 50세+ 검증,<br />입구부터 사칭·피싱을 차단합니다</h3>
+            <p class="verify-sub">단순 자기기입을 배제하고, 검증된 본인확인 정보와 실시간 AI 경보로 어르신만의 안전한 동네 취미 공간을 지킵니다.</p>
           </div>
           <ul class="verify-list">
             <li>
@@ -1360,14 +1455,14 @@
               <span class="verify-mark" aria-hidden="true">✓</span>
               <div>
                 <strong>1인 1계정 고유 식별값(CI)으로 불량 재가입 원천 봉쇄</strong>
-                <span>스캠·비매너로 정지된 이력이 있는 동일인은 다른 소셜 계정으로 다시 시도해도 입구에서 즉시 차단됩니다.</span>
+                <span>불법 영업·피싱·비매너로 정지된 이력이 있는 동일인은 다른 소셜 계정으로 다시 시도해도 입구에서 즉시 차단됩니다.</span>
               </div>
             </li>
             <li>
               <span class="verify-mark" aria-hidden="true">✓</span>
               <div>
-                <strong>대화 중 실시간 AI 로맨스 스캠 · 금전 요구 경보 가드</strong>
-                <span>가입 이후에도 계좌번호·송금·코인/투자 권유·외부 메신저(카톡·라인 등) 이동 유도가 감지되면 즉시 안전 경보가 작동합니다.</span>
+                <strong>실시간 AI 금융사기 · 금전 요구 경보 가드</strong>
+                <span>가입 이후에도 계좌번호·송금·코인/투자 권유·외부 링크 이동 유도가 감지되면 즉시 안전 경보가 작동합니다.</span>
               </div>
             </li>
           </ul>
@@ -1403,8 +1498,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
               </div>
               <div>
-                <strong>순수 취미 전용 모임과 인연 모임의 명확한 구분</strong>
-                <span>‘순수 취미 전용’ 모임에서는 1:1 호감 버튼이 숨겨져 어색한 대시 걱정 없이 취미에만 집중할 수 있습니다.</span>
+                <strong>부담 없는 순수 취미 중심의 동네 소모임 운영</strong>
+                <span>걷기·파크골프·전통차 등 취미 활동에만 집중할 수 있도록 불필요한 개인 연락을 차단하는 안심 규칙을 기본 적용합니다.</span>
               </div>
             </li>
             <li>
@@ -1412,8 +1507,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="10" rx="5"/><circle cx="15" cy="12" r="3"/></svg>
               </div>
               <div>
-                <strong>언제든 켜고 끄는 1:1 호감 · 채팅 스위치</strong>
-                <span>상단 가이드 메뉴에서 언제든 ‘순수 모임만 참여’와 ‘인연 + 모임 모두’를 자유롭게 전환할 수 있습니다.</span>
+                <strong>언제든 켜고 끄는 개인 알림 · 모임 전용 스위치</strong>
+                <span>상단 가이드 메뉴에서 언제든 ‘순수 모임만 참여’ 모드로 전환해 원치 않는 개별 연락을 완벽히 차단할 수 있습니다.</span>
               </div>
             </li>
           </ul>
@@ -1463,8 +1558,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="3"/></svg>
               </div>
               <div>
-                <strong>만 50세+ 본인확인 &amp; 안심 싱글 인증 (v1.1 정식 검수 오픈 예정)</strong>
-                <span>카카오·네이버·Google 간편 로그인 후 자체 휴대폰 본인확인으로 만 50세 이상을 확인합니다. 서류 확인 후 즉시 파기하는 선택형 안심 싱글 인증과 ‘싱글 회원에게만 호감 받기’ 보호 기능도 v1.1에 정식 검수 체계로 오픈 예정입니다.</span>
+                <strong>만 50세+ 통신사 본인확인 &amp; 1인 1계정 고유 식별(CI)</strong>
+                <span>카카오·네이버·Google 간편 로그인 후 자체 통신사 본인확인으로 만 50세 이상 실제 연령을 확인하며, 중복·사칭 계정을 원천 차단합니다.</span>
               </div>
             </li>
             <li>
@@ -1472,8 +1567,8 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
               </div>
               <div>
-                <strong>실시간 AI 로맨스 스캠 · 금전 요구 경보 가드</strong>
-                <span>대화 중 계좌번호·송금·투자 유도·외부 메신저 이동 시도가 감지되면 즉시 안전 경보를 띄워 어르신 피해를 예방합니다.</span>
+                <strong>실시간 AI 금융사기 · 금전 요구 경보 가드</strong>
+                <span>소통 중 계좌번호·송금·투자 유도·외부 링크 이동 시도가 감지되면 즉시 안전 경보를 띄워 어르신 피해를 예방합니다.</span>
               </div>
             </li>
           </ul>
@@ -1496,7 +1591,7 @@
           <thead>
             <tr>
               <th>비교 기준</th>
-              <th>일반 모임 · 소개 앱</th>
+              <th>일반 동호회 · 모임 앱</th>
               <th class="ours">두번째 봄 (Second Spring)</th>
             </tr>
           </thead>
@@ -1507,9 +1602,9 @@
               <td class="ours">휴대폰 연락처 SHA-256 양방향 암호화 차단으로 지인 노출 원천 방지</td>
             </tr>
             <tr>
-              <td class="topic">1:1 연락 피로도</td>
-              <td class="other">모임만 나가고 싶어도 원치 않는 개인 메시지·대시 발생</td>
-              <td class="ours">원터치 ‘순수 모임만 참여’ 모드로 호감·1:1 채팅 완전 OFF 가능</td>
+              <td class="topic">원치 않는 개인 연락</td>
+              <td class="other">모임만 나가고 싶어도 원치 않는 개인 메시지·영업 연락 발생</td>
+              <td class="ours">원터치 ‘순수 모임만 참여’ 모드로 개별 연락·알림 완전 OFF 가능</td>
             </tr>
             <tr>
               <td class="topic">첫 가입 사진 부담</td>
@@ -1517,9 +1612,9 @@
               <td class="ours">사진 없이 즉시 입장 · 얼굴 등록 시 블러 보호 후 내가 수락한 분께만 공개</td>
             </tr>
             <tr>
-              <td class="topic">연령 · 스캠 안전장치</td>
-              <td class="other">가입 시 본인이 ‘60세’라고 직접 체크만 하면 승인되어 나이 조작·사칭·로맨스 스캠 유입에 취약</td>
-              <td class="ours">통신사 본인확인(50세+ 실제 출생연도 잠금 · CI 중복 차단) + 실시간 AI 로맨스 스캠 경보 + 안심 싱글 인증(v1.1 예정)</td>
+              <td class="topic">연령 · 사기 안전장치</td>
+              <td class="other">가입 시 본인이 ‘60세’라고 직접 체크만 하면 승인되어 나이 조작·사칭 유입에 취약</td>
+              <td class="ours">통신사 본인확인(50세+ 실제 출생연도 잠금 · CI 중복 차단) + 실시간 AI 금융사기 경보</td>
             </tr>
           </tbody>
         </table>
@@ -1584,7 +1679,60 @@
     </div>
   </section>
 
-  <!-- 4-B. 우리 동네 모임 실제 후기 (앱 내 작성 후기 실시간 연동) -->
+  <!-- 4-B. 프로그램 및 이용 요금 안내 (오프라인 취미·문화 소모임 상품 & 환불 정책) -->
+  <section id="programs" class="block">
+    <div class="container">
+      <div class="section-head center">
+        <span class="section-kicker">PROGRAMS &amp; PRICING</span>
+        <h2>두번째 봄 모임 프로그램 및 이용 요금</h2>
+        <p>일반 동네 취미 소모임은 누구나 무료로 이용할 수 있으며, 운영진이 장소와 진행을 직접 준비하는 오프라인 기획 문화 프로그램도 합리적인 비용으로 운영합니다.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="pricing-card">
+          <span class="pricing-badge">기본 커뮤니티</span>
+          <h3>일반 동네 취미 소모임<br />(참여 · 직접 개설)</h3>
+          <div class="pricing-price">0원 <small>/ 무료</small></div>
+          <p class="pricing-desc">걷기·둘레길, 등산, 파크골프, 전통차 등 만 50세 이상 본인확인 회원이 자유롭게 열고 참여하는 4~8명 동네 소모임입니다.</p>
+          <ul class="pricing-meta">
+            <li>• 가입비 · 월 이용료 없음 (자동결제 없음)</li>
+            <li>• 모임 참여 횟수 무제한 · 개설 인당 최대 5개</li>
+            <li>• 연락처 양방향 지인 차단 및 모임 전용 모드 무료</li>
+          </ul>
+        </article>
+
+        <article class="pricing-card featured">
+          <span class="pricing-badge">운영진 기획 오프라인 프로그램</span>
+          <h3>북촌 한옥 전통차 다과 &amp;<br />시니어 문화 소모임 (6명)</h3>
+          <div class="pricing-price">15,000원 <small>/ 1회 참가비</small></div>
+          <p class="pricing-desc">운영진이 직접 한옥 전통찻집 자리를 예약하고 본인확인된 5070 시니어 6명의 편안한 다과·문화 교류를 진행하는 소규모 오프라인 프로그램입니다.</p>
+          <ul class="pricing-meta">
+            <li>• 제공 내역: 공간 예약 · 전통차 1잔 · 호스트 진행비</li>
+            <li>• 이용 방식: 신청 확정 후 지정 일시 오프라인 현장 참석</li>
+            <li>• 환불 규정: 모임 시작 24시간 전까지 100% 전액 환불</li>
+          </ul>
+        </article>
+
+        <article class="pricing-card">
+          <span class="pricing-badge">운영진 기획 레저 클래스</span>
+          <h3>파크골프 입문 원포인트 클래스 &amp;<br />동네 라운딩 번개 (6명)</h3>
+          <div class="pricing-price">25,000원 <small>/ 1회 참가비</small></div>
+          <p class="pricing-desc">파크골프를 처음 시작하시는 5070 회원님을 위해 기본 그립·스윙 안내, 연습장 이용, 장비 대여 연계를 함께 제공하는 오프라인 체험 클래스입니다.</p>
+          <ul class="pricing-meta">
+            <li>• 제공 내역: 입문 강습 안내 · 구장 예약 · 운영진 동행</li>
+            <li>• 이용 방식: 신청 확정 후 지정 구장 현장 참석</li>
+            <li>• 환불 규정: 모임 시작 24시간 전까지 100% 전액 환불</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="refund-box">
+        <strong>취소 및 환불 정책 안내:</strong> 오프라인 기획 모임 참가비는 모임 시작 <strong>24시간 전까지 취소 시 100% 전액 환불</strong>되며, 모임 정원 미달 또는 우천·운영사 사정으로 취소될 경우에도 결제 금액 전액을 즉시 환불해 드립니다. 자세한 환불 및 청약철회 기준은 <a href="./terms.html" style="text-decoration:underline;font-weight:700;color:var(--forest);">서비스 이용약관</a>에서 확인하실 수 있습니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 4-C. 우리 동네 모임 실제 후기 (앱 내 작성 후기 실시간 연동) -->
   <section id="reviews" class="block block-sand">
     <div class="container">
       <div class="section-head center">
@@ -1647,11 +1795,11 @@
       <div class="faq-list">
         <details class="faq-item" open>
           <summary>
-            <span>다른 앱처럼 나이를 속여 20~30대나 로맨스 스캠 계정이 들어올 수 없나요?</span>
+            <span>다른 앱처럼 나이를 속여 20~30대나 사칭 계정이 들어올 수 없나요?</span>
             <span class="faq-plus">+</span>
           </summary>
           <div class="faq-answer">
-            들어올 수 없습니다. 두번째 봄은 본인이 직접 나이를 체크하는 방식을 쓰지 않고, 통신사 본인확인(PASS·문자 인증)으로 검증된 실제 출생연도와 성별을 잠금 적용합니다. 만 50세 미만(1977년생 이후)은 가입 단계에서 자동 차단되며, 정지 이력이 있는 불량 계정은 고유 식별값(CI) 대조로 재가입을 막고, 대화 중 금전·투자·외부 메신저 유도가 감지되면 AI 스캠 가드가 즉시 경고합니다.
+            들어올 수 없습니다. 두번째 봄은 본인이 직접 나이를 체크하는 방식을 쓰지 않고, 통신사 본인확인(PASS·문자 인증)으로 검증된 실제 출생연도와 성별을 잠금 적용합니다. 만 50세 미만(1977년생 이후)은 가입 단계에서 자동 차단되며, 정지 이력이 있는 불량 계정은 고유 식별값(CI) 대조로 재가입을 막고, 금전·투자·외부 링크 유도가 감지되면 AI 금융사기 경보가 즉시 작동합니다.
           </div>
         </details>
 
@@ -1661,7 +1809,7 @@
             <span class="faq-plus">+</span>
           </summary>
           <div class="faq-answer">
-            아니요, 필수가 아닙니다. ‘사진 없이 먼저 시작’을 선택하시면 얼굴 사진 없이도 동네 모임 참여와 구경이 바로 가능합니다. 얼굴 사진은 나중에 1:1 호감을 주고받고 싶으실 때 등록하셔도 되며, 등록 후에도 동네 피드에서는 흐리게(블러) 보호되고 내가 수락한 분에게만 선명하게 공개됩니다.
+            아니요, 필수가 아닙니다. ‘사진 없이 먼저 시작’을 선택하시면 얼굴 사진 없이도 동네 취미 모임 참여와 구경이 바로 가능합니다. 얼굴 사진은 추후 원하실 때 선택적으로 등록하실 수 있으며, 등록 후에도 동네 피드에서는 흐리게(블러) 보호되고 내가 수락한 분에게만 선명하게 공개됩니다.
           </div>
         </details>
 
@@ -1677,21 +1825,21 @@
 
         <details class="faq-item">
           <summary>
-            <span>이성 만남은 부담스럽고 순수하게 취미 모임만 나가고 싶어요.</span>
+            <span>불필요한 개인 연락 없이 순수하게 동네 취미 모임만 나가고 싶어요.</span>
             <span class="faq-plus">+</span>
           </summary>
           <div class="faq-answer">
-            충분히 가능합니다. 가입 시 또는 앱 상단 ‘가이드’ 메뉴에서 ‘순수 모임만 참여’를 선택하시면 1:1 호감 보내기/받기와 개인 채팅이 모두 꺼지며, 1:1 인연 피드에도 내 프로필이 노출되지 않습니다.
+            충분히 가능합니다. 가입 시 또는 앱 상단 ‘가이드’ 메뉴에서 ‘순수 모임만 참여’를 선택하시면 개별 연락과 알림이 모두 꺼지며, 오직 동네 취미 소모임 활동에만 편안하게 집중하실 수 있습니다.
           </div>
         </details>
 
         <details class="faq-item">
           <summary>
-            <span>혼인관계증명서 안심 싱글 인증은 어떻게 운영되나요?</span>
+            <span>오프라인 기획 모임 참가비 환불은 어떻게 진행되나요?</span>
             <span class="faq-plus">+</span>
           </summary>
           <div class="faq-answer">
-            초기 버전(v1.0)은 누구나 부담 없이 참여할 수 있는 만 50세+ 동네 취미 모임과 안심 이웃 소통에 집중합니다. 혼인관계증명서 기반 안심 싱글 인증과 ‘안심 싱글 회원에게만 호감 받기’ 보호 스위치는 정식 서류 검수 및 확인 직후 영구 파기(Zero-Retention) 체계로 v1.1 업데이트에서 오픈할 예정입니다.
+            운영진 기획 오프라인 모임은 시작 24시간 전까지 취소하시면 100% 전액 환불되며, 모임 정원 미달이나 우천 등 부득이한 사유로 취소되는 경우에도 결제 금액 전액을 즉시 환불해 드립니다.
           </div>
         </details>
 
@@ -1701,7 +1849,7 @@
             <span class="faq-plus">+</span>
           </summary>
           <div class="faq-answer">
-            네, 앱 내 ‘내 정보 → 회원 탈퇴’ 메뉴에서 언제든 즉시 탈퇴하실 수 있으며 프로필·사진·대화 기록·연락처 차단 해시 등 모든 개인정보가 즉시 영구 삭제됩니다.
+            네, 앱 내 ‘내 정보 → 회원 탈퇴’ 메뉴에서 언제든 즉시 탈퇴하실 수 있으며 프로필·사진·활동 기록·연락처 차단 해시 등 모든 개인정보가 즉시 영구 삭제됩니다.
           </div>
         </details>
       </div>
@@ -1714,18 +1862,18 @@
       <div class="footer-top">
         <div class="footer-brand">
           <div class="footer-brand-title">두번째 봄 (Second Spring)</div>
-          <p>만 50세 이상 액티브 시니어가 지인 걱정 없이 동네 취미와 따뜻한 이웃을 만나는 안심 소통 커뮤니티입니다.</p>
+          <p>만 50세 이상 액티브 시니어가 지인 걱정 없이 동네 취미와 여가 문화를 함께 나누는 안심 시니어 커뮤니티입니다.</p>
         </div>
         <div class="footer-links">
           <a href="./privacy-policy.html">개인정보처리방침</a>
-          <a href="./terms.html">서비스 이용약관</a>
+          <a href="./terms.html">서비스 이용약관 및 환불정책</a>
           <a href="./child-safety.html">아동 안전 표준(CSAE)</a>
-          <a href="mailto:utilabs@utilabs.pro">문의하기</a>
+          <a href="mailto:utilabs@utilabs.pro">고객문의</a>
         </div>
       </div>
       <div class="footer-bottom">
-        <div>운영사: 유티랩스 (Utilabs) · 대표 문의: utilabs@utilabs.pro · 공식 도메인: secondspring.utilabs.pro</div>
-        <div>※ 본 서비스는 결혼중개업이 아닌 5070 자율 소통 커뮤니티입니다. 소셜 계정(카카오·네이버·Google)은 간편 로그인 용도로만 사용되며, 만 50세 이상 연령 확인은 서비스 자체 휴대폰 본인확인 절차를 통해 운영됩니다.</div>
+        <div>상호명: 유티랩스 (Utilabs) · 문의 이메일: utilabs@utilabs.pro · 공식 도메인: secondspring.utilabs.pro</div>
+        <div>※ 본 서비스는 만 50세 이상 시니어의 건강한 동네 취미·여가 소모임 커뮤니티입니다. 소셜 계정(카카오·네이버·Google)은 간편 로그인 용도로만 사용되며, 만 50세 이상 연령 확인은 서비스 자체 통신사 본인확인 절차를 통해 운영됩니다.</div>
         <div>© 2026 Utilabs · Second Spring. All rights reserved.</div>
       </div>
     </div>

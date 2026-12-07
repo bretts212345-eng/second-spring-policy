@@ -817,6 +817,112 @@
       line-height: 1.55;
     }
 
+    /* 4-B. 실시간 동네 모임 후기 (Supabase 자동 연동) */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .review-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .review-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .review-author {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .review-stars {
+      font-size: 14px;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .review-club-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .review-text {
+      font-size: 15.5px;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .review-photo {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+    }
+
+    .review-date {
+      margin-top: auto;
+      font-size: 12.5px;
+      color: var(--ink-subtle);
+    }
+
+    .reviews-empty {
+      background: var(--paper);
+      border: 1.5px dashed #D8CEBE;
+      border-radius: 22px;
+      padding: 40px 28px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .reviews-empty h3 {
+      font-size: 22px;
+      color: var(--forest);
+      margin-bottom: 10px;
+    }
+
+    .reviews-empty p {
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+    }
+
+    .live-counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(232, 207, 142, 0.2);
+      border: 1px solid rgba(232, 207, 142, 0.5);
+      color: #F4DE9F;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
     /* 5. 초기 모임장 & 테스터 모집 CTA */
     .recruit-box {
       background: var(--forest);
@@ -1037,6 +1143,9 @@
       .screens-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
       .recruit-box {
         grid-template-columns: 1fr;
         padding: 36px 26px;
@@ -1093,7 +1202,7 @@
       <nav class="nav-menu" aria-label="주요 메뉴">
         <a href="#verification">나이 조작·스캠 차단</a>
         <a href="#features">차별화된 안심 기능</a>
-        <a href="#preview">앱 미리보기</a>
+        <a href="#reviews">모임 후기</a>
         <a href="#faq">자주 묻는 질문</a>
         <a href="#recruit" class="nav-cta">초기 모임장 신청</a>
       </nav>
@@ -1475,14 +1584,35 @@
     </div>
   </section>
 
+  <!-- 4-B. 우리 동네 모임 실제 후기 (앱 내 작성 후기 실시간 연동) -->
+  <section id="reviews" class="block block-sand">
+    <div class="container">
+      <div class="section-head center">
+        <span class="section-kicker">VERIFIED MEETUP REVIEWS</span>
+        <h2>우리 동네 모임 실제 후기</h2>
+        <p>만 50세+ 본인확인을 마친 회원님들이 앱에서 직접 남긴 모임 소감이 실시간으로 소개됩니다.</p>
+      </div>
+
+      <div id="live-reviews-container">
+        <div class="reviews-empty">
+          <h3>1차 선착순 10개 모임의 첫 번째 후기를 기다리고 있습니다</h3>
+          <p>두번째 봄 앱에서 동네 모임을 다녀온 뒤 참여자분들이 짧은 후기와 현장 사진(찻잔·산책길 풍경 등)을 남기시면, 실명 가림(예: 김OO)으로 이곳에 실시간 소개됩니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 5. 초기 모임장 & 비공개 테스터 모집 CTA -->
   <section id="recruit" class="block">
     <div class="container">
       <div class="recruit-box">
         <div>
           <span class="section-kicker">FOUNDING HOSTS &amp; TESTERS</span>
+          <div id="launch-support-counter" class="live-counter-pill">
+            1차 인증 달성 선착순 · 현재 0 / 10팀 확정 (잔여 10팀)
+          </div>
           <h2>우리 동네 첫 모임을 열어주실<br />초기 모임장님과 테스터를 모십니다</h2>
-          <p>정식 출시 기념 <strong>1차 선착순 10개 모임</strong>에 5명 이상이 함께 모여 현장 사진과 <strong>참여 인원 전원 짧은 후기</strong>를 인증해 주시면, <strong>모임장 10,000원 상품권 + 참여자 전원 커피 기프티콘(2,000~3,000원 상당)</strong>을 검수 후 1~2영업일 내 후불 지급해 드립니다. (본인확인 CI 기준 1인 최초 1회 한정)</p>
+          <p>사전 예약이 아닌 <strong>‘인증 완료 선착순’ 1차 10개 모임</strong>에 5명 이상이 함께 모여 앱 내 <strong>참여 인원 전원 짧은 후기 + 현장 사진 1장</strong>을 남겨주시면, <strong>모임장 10,000원 상품권 + 참여자 전원 커피 기프티콘(2,000~3,000원 상당)</strong>을 검수 후 1~2영업일 내 후불 지급해 드립니다. (본인확인 CI 기준 1인 최초 1회 한정)</p>
           <div class="recruit-perks">
             <span class="recruit-perk">1차 선착순 10팀 · 모임장 1만 원권</span>
             <span class="recruit-perk">참여자 전원 커피 쿠폰 (인증 후 후불 지급)</span>
@@ -1600,5 +1730,123 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      const SUPABASE_URL = 'https://cekqiziktpsadtibumxo.supabase.co';
+      const SUPABASE_KEY = 'sb_publishable_8BVizcrFO7m9TNgpOM9gIA_kd0AaCLZ';
+      const MAX_TEAMS = 10;
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatDate(iso) {
+        if (!iso) return '';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return '';
+        const mm = String(d.getMonth() + 1).padStart(2, '0');
+        const dd = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '.' + mm + '.' + dd;
+      }
+
+      const headers = {
+        apikey: SUPABASE_KEY,
+        Authorization: 'Bearer ' + SUPABASE_KEY,
+      };
+
+      // 1. 앱 내 모임 후기 실시간 로드
+      fetch(
+        SUPABASE_URL + '/rest/v1/club_reviews?is_public=eq.true&order=created_at.desc&limit=6',
+        { headers }
+      )
+        .then(function (res) {
+          return res.ok ? res.json() : [];
+        })
+        .then(function (rows) {
+          if (!Array.isArray(rows) || rows.length === 0) return;
+          const container = document.getElementById('live-reviews-container');
+          if (!container) return;
+
+          const cards = rows
+            .map(function (r) {
+              const rating = Math.max(1, Math.min(5, Number(r.rating) || 5));
+              const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+              const photoHtml =
+                typeof r.photo_url === 'string' && r.photo_url.startsWith('https://')
+                  ? '<img class="review-photo" src="' +
+                    escapeHtml(r.photo_url) +
+                    '" alt="동네 모임 현장 사진" loading="lazy" />'
+                  : '';
+              const clubLabel = r.club_dong
+                ? escapeHtml(r.club_dong) + ' · ' + escapeHtml(r.club_title)
+                : escapeHtml(r.club_title);
+
+              return (
+                '<article class="review-card">' +
+                '<div class="review-top">' +
+                '<span class="review-author">' +
+                escapeHtml(r.author_name || '동네 이웃') +
+                ' · ' +
+                escapeHtml(r.author_age_group || '5060') +
+                '</span>' +
+                '<span class="review-stars" aria-label="별점 ' +
+                rating +
+                '점">' +
+                stars +
+                '</span>' +
+                '</div>' +
+                '<span class="review-club-pill">' +
+                clubLabel +
+                '</span>' +
+                photoHtml +
+                '<p class="review-text">' +
+                escapeHtml(r.content) +
+                '</p>' +
+                '<div class="review-date">' +
+                formatDate(r.created_at) +
+                '</div>' +
+                '</article>'
+              );
+            })
+            .join('');
+
+          container.innerHTML = '<div class="reviews-grid">' + cards + '</div>';
+        })
+        .catch(function () {});
+
+      // 2. 1차 선착순 10팀 실시간 현황 로드
+      fetch(
+        SUPABASE_URL + '/rest/v1/launch_support_awards?select=id&batch_no=eq.1',
+        { headers }
+      )
+        .then(function (res) {
+          return res.ok ? res.json() : null;
+        })
+        .then(function (rows) {
+          if (!Array.isArray(rows)) return;
+          const awarded = rows.length;
+          const remaining = Math.max(0, MAX_TEAMS - awarded);
+          const el = document.getElementById('launch-support-counter');
+          if (!el) return;
+          el.textContent =
+            remaining > 0
+              ? '1차 인증 달성 선착순 · 현재 ' +
+                awarded +
+                ' / ' +
+                MAX_TEAMS +
+                '팀 확정 (잔여 ' +
+                remaining +
+                '팀)'
+              : '1차 선착순 ' + MAX_TEAMS + '팀 지원이 모두 마감되었습니다';
+        })
+        .catch(function () {});
+    })();
+  </script>
 </body>
 </html>

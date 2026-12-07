@@ -1595,8 +1595,8 @@
 
       <div id="live-reviews-container">
         <div class="reviews-empty">
-          <h3>1차 선착순 10개 모임의 첫 번째 후기를 기다리고 있습니다</h3>
-          <p>두번째 봄 앱에서 동네 모임을 다녀온 뒤 참여자분들이 짧은 후기와 현장 사진(찻잔·산책길 풍경 등)을 남기시면, 실명 가림(예: 김OO)으로 이곳에 실시간 소개됩니다.</p>
+          <h3>1차 선착순 50명(모임장 10명 · 참여자 40명)의 첫 모임 후기를 기다리고 있습니다</h3>
+          <p>두번째 봄 앱에서 4명 이상 동네 모임을 다녀온 뒤 참여자분들이 짧은 후기와 현장 사진(찻잔·산책길 풍경 등)을 남기시면, 실명 가림(예: 김OO)으로 이곳에 실시간 소개됩니다.</p>
         </div>
       </div>
     </div>
@@ -1609,13 +1609,13 @@
         <div>
           <span class="section-kicker">FOUNDING HOSTS &amp; TESTERS</span>
           <div id="launch-support-counter" class="live-counter-pill">
-            1차 인증 달성 선착순 · 현재 0 / 10팀 확정 (잔여 10팀)
+            1차 인증 달성 선착순 잔여 · 모임장 10/10명 · 참여자 40/40명
           </div>
           <h2>우리 동네 첫 모임을 열어주실<br />초기 모임장님과 테스터를 모십니다</h2>
-          <p>사전 예약이 아닌 <strong>‘인증 완료 선착순’ 1차 10개 모임</strong>에 5명 이상이 함께 모여 앱 내 <strong>참여 인원 전원 짧은 후기 + 현장 사진 1장</strong>을 남겨주시면, <strong>모임장 10,000원 상품권 + 참여자 전원 커피 기프티콘(2,000~3,000원 상당)</strong>을 검수 후 1~2영업일 내 후불 지급해 드립니다. (본인확인 CI 기준 1인 최초 1회 한정)</p>
+          <p><strong>4명 이상</strong>이 함께 모여 앱 내 <strong>참여 인원 전원 짧은 후기 + 현장 사진 1장</strong>을 인증해 주시면, 아직 보상을 받지 않은 회원에게 <strong>모임장 10,000원 상품권(선착순 10명) · 참여자 커피 기프티콘(선착순 40명, 2,000~3,000원 상당)</strong>을 검수 후 1~2영업일 내 후불 지급해 드립니다. (본인확인 CI 기준 모임장·참여자 통틀어 1인 최초 1회 한정)</p>
           <div class="recruit-perks">
-            <span class="recruit-perk">1차 선착순 10팀 · 모임장 1만 원권</span>
-            <span class="recruit-perk">참여자 전원 커피 쿠폰 (인증 후 후불 지급)</span>
+            <span class="recruit-perk">4명+ 모임 인증 · 모임장 1만 원권 (10명)</span>
+            <span class="recruit-perk">참여자 커피 쿠폰 (40명 · 1인 최초 1회)</span>
             <span class="recruit-perk">가입비 · 일반 모임 이용료 무료</span>
           </div>
         </div>
@@ -1735,7 +1735,8 @@
     (function () {
       const SUPABASE_URL = 'https://cekqiziktpsadtibumxo.supabase.co';
       const SUPABASE_KEY = 'sb_publishable_8BVizcrFO7m9TNgpOM9gIA_kd0AaCLZ';
-      const MAX_TEAMS = 10;
+      const MAX_HOSTS = 10;
+      const MAX_MEMBERS = 40;
 
       function escapeHtml(str) {
         return String(str || '')
@@ -1820,9 +1821,9 @@
         })
         .catch(function () {});
 
-      // 2. 1차 선착순 10팀 실시간 현황 로드
+      // 2. 1차 선착순 50명(모임장 10명 · 참여자 40명) 실시간 현황 로드
       fetch(
-        SUPABASE_URL + '/rest/v1/launch_support_awards?select=id&batch_no=eq.1',
+        SUPABASE_URL + '/rest/v1/launch_support_recipients?select=role&batch_no=eq.1',
         { headers }
       )
         .then(function (res) {
@@ -1830,20 +1831,28 @@
         })
         .then(function (rows) {
           if (!Array.isArray(rows)) return;
-          const awarded = rows.length;
-          const remaining = Math.max(0, MAX_TEAMS - awarded);
+          let hosts = 0;
+          let members = 0;
+          rows.forEach(function (r) {
+            if (r.role === 'host') hosts++;
+            else if (r.role === 'member') members++;
+          });
+          const remHosts = Math.max(0, MAX_HOSTS - hosts);
+          const remMembers = Math.max(0, MAX_MEMBERS - members);
           const el = document.getElementById('launch-support-counter');
           if (!el) return;
           el.textContent =
-            remaining > 0
-              ? '1차 인증 달성 선착순 · 현재 ' +
-                awarded +
-                ' / ' +
-                MAX_TEAMS +
-                '팀 확정 (잔여 ' +
-                remaining +
-                '팀)'
-              : '1차 선착순 ' + MAX_TEAMS + '팀 지원이 모두 마감되었습니다';
+            remHosts > 0 || remMembers > 0
+              ? '1차 인증 달성 선착순 잔여 · 모임장 ' +
+                remHosts +
+                '/' +
+                MAX_HOSTS +
+                '명 · 참여자 ' +
+                remMembers +
+                '/' +
+                MAX_MEMBERS +
+                '명'
+              : '1차 선착순 50명(모임장 10명 · 참여자 40명) 지원이 모두 마감되었습니다';
         })
         .catch(function () {});
     })();

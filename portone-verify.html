@@ -13,9 +13,31 @@
       color: #1F2A24;
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: 18px;
       padding: 20px;
+    }
+    .biz-footer {
+      width: 100%;
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid #E8DFD3;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #5C675F;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .biz-footer strong {
+      color: #2E4F3E;
+    }
+    .biz-footer a {
+      color: #2E4F3E;
+      text-decoration: underline;
     }
     .card {
       width: 100%;
@@ -122,6 +144,13 @@
     <a id="returnBtn" class="btn btn-primary hidden" href="#">두번째 봄 앱으로 돌아가기</a>
     <a id="cancelBtn" class="btn btn-secondary hidden" href="#">취소하고 앱으로 돌아가기</a>
   </main>
+
+  <footer class="biz-footer" aria-label="사업자 정보">
+    <div><strong>상호명:</strong> 유틸랩스 (Utilabs) | <strong>대표자명:</strong> 이재욱</div>
+    <div><strong>사업자등록번호:</strong> 110-46-15185</div>
+    <div><strong>사업장 주소:</strong> 서울특별시 동작구 사당로 2사길 17</div>
+    <div><strong>고객문의:</strong> <a href="mailto:utilabs@utilabs.pro">utilabs@utilabs.pro</a> | <a href="./terms.html">이용약관</a> · <a href="./privacy-policy.html">개인정보처리방침</a></div>
+  </footer>
 
   <script>
     (function () {

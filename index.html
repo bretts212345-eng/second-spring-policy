@@ -123,8 +123,8 @@
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 15.5px;
+      gap: 20px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--ink-muted);
     }
@@ -2414,9 +2414,10 @@
           <svg class="ui-icon gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>
           이벤트
         </a>
+        <a href="#promise">안심 약속</a>
         <a href="#verification">핵심 강점</a>
         <a href="#features">주요 기능</a>
-        <a href="#preview">앱 직접 체험</a>
+        <a href="#preview">앱 체험</a>
         <a href="#live-clubs">열린 모임</a>
         <button type="button" id="font-size-toggle" class="font-toggle-btn" aria-pressed="false">가+ 큰 글씨</button>
         <a href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring" target="_blank" rel="noopener noreferrer" class="nav-cta">
@@ -2482,7 +2483,61 @@
     </div>
   </section>
 
-  <!-- 1. 공감 스토리: 5070의 3가지 걱정 해결 -->
+  <!-- 1. 첫 모임 찻값 지원 이벤트 & 실시간 모임 후기 -->
+  <section id="recruit" class="block block-sand">
+    <div class="container">
+      <div class="recruit-box">
+        <div>
+          <span class="section-kicker">첫 모임 찻값 지원 이벤트</span>
+          <div id="launch-support-counter" class="live-counter-pill">
+            선착순 잔여 · 모임장 10/10명 · 참여자 40/40명
+          </div>
+          <h2>우리 동네 첫 모임 열고<br />찻값 지원 받으세요</h2>
+          <ul class="recruit-summary-list">
+            <li>
+              <span class="recruit-summary-label">모임장</span>
+              <span><strong>10,000원 상품권</strong> (선착순 10명)</span>
+            </li>
+            <li>
+              <span class="recruit-summary-label">참여자</span>
+              <span><strong>커피 기프티콘</strong> (선착순 40명)</span>
+            </li>
+            <li>
+              <span class="recruit-summary-label">참여 방법</span>
+              <span>4명 이상 모여 앱에 <strong>짧은 후기 + 사진 1장</strong> 인증</span>
+            </li>
+          </ul>
+          <p class="recruit-note">※ 본인확인 1인 최초 1회 · 인증 확인 후 1~2영업일 내 지급</p>
+        </div>
+
+        <div class="recruit-panel">
+          <div class="recruit-panel-title">지금 바로 시작해 보세요</div>
+          <p class="recruit-panel-desc">가입비·모임 이용료 무료 · 3초 간편 시작</p>
+          <a
+            class="btn-gold"
+            href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.995.61-1.336z"/><path fill="#34A853" d="M17.305 8.488L13.793 12l-10.183-10.186c.385-.34.93-.45 1.46-.148l12.235 6.822z"/><path fill="#FBBC04" d="M20.66 10.358c1.12.625 1.12 2.659 0 3.284l-3.355 1.87L13.793 12l3.512-3.512 3.355 1.87z"/><path fill="#EA4335" d="M13.793 12l3.512 3.512-12.235 6.822c-.53.302-1.075.192-1.46-.148L13.793 12z"/></svg>
+            Google Play에서 무료 설치
+          </a>
+        </div>
+      </div>
+
+      <!-- 실제 후기가 1건 이상 등록되면 이벤트 카드 아래에 자동 표시 -->
+      <div id="live-reviews-wrap" style="display:none; margin-top:48px;">
+        <div class="section-head center" style="margin-bottom:28px;">
+          <span class="section-kicker">VERIFIED MEETUP REVIEWS</span>
+          <h2>우리 동네 모임 실제 후기</h2>
+          <p>만 50세+ 본인확인을 마친 회원님들이 앱에서 직접 남긴 모임 소감입니다.</p>
+        </div>
+        <div id="live-reviews-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 안심 약속: 5070의 3가지 걱정 해결 -->
   <section id="promise" class="block">
     <div class="container">
       <div class="section-head">
@@ -3017,61 +3072,7 @@
     </div>
   </section>
 
-  <!-- 4-A. 첫 모임 찻값 지원 이벤트 & 실시간 모임 후기 (통합 섹션) -->
-  <section id="recruit" class="block block-sand">
-    <div class="container">
-      <div class="recruit-box">
-        <div>
-          <span class="section-kicker">첫 모임 찻값 지원 이벤트</span>
-          <div id="launch-support-counter" class="live-counter-pill">
-            선착순 잔여 · 모임장 10/10명 · 참여자 40/40명
-          </div>
-          <h2>우리 동네 첫 모임 열고<br />찻값 지원 받으세요</h2>
-          <ul class="recruit-summary-list">
-            <li>
-              <span class="recruit-summary-label">모임장</span>
-              <span><strong>10,000원 상품권</strong> (선착순 10명)</span>
-            </li>
-            <li>
-              <span class="recruit-summary-label">참여자</span>
-              <span><strong>커피 기프티콘</strong> (선착순 40명)</span>
-            </li>
-            <li>
-              <span class="recruit-summary-label">참여 방법</span>
-              <span>4명 이상 모여 앱에 <strong>짧은 후기 + 사진 1장</strong> 인증</span>
-            </li>
-          </ul>
-          <p class="recruit-note">※ 본인확인 1인 최초 1회 · 인증 확인 후 1~2영업일 내 지급</p>
-        </div>
-
-        <div class="recruit-panel">
-          <div class="recruit-panel-title">지금 바로 시작해 보세요</div>
-          <p class="recruit-panel-desc">가입비·모임 이용료 무료 · 3초 간편 시작</p>
-          <a
-            class="btn-gold"
-            href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.995.61-1.336z"/><path fill="#34A853" d="M17.305 8.488L13.793 12l-10.183-10.186c.385-.34.93-.45 1.46-.148l12.235 6.822z"/><path fill="#FBBC04" d="M20.66 10.358c1.12.625 1.12 2.659 0 3.284l-3.355 1.87L13.793 12l3.512-3.512 3.355 1.87z"/><path fill="#EA4335" d="M13.793 12l3.512 3.512-12.235 6.822c-.53.302-1.075.192-1.46-.148L13.793 12z"/></svg>
-            Google Play에서 무료 설치
-          </a>
-        </div>
-      </div>
-
-      <!-- 실제 후기가 1건 이상 등록되면 이벤트 카드 아래에 자동 표시 -->
-      <div id="live-reviews-wrap" style="display:none; margin-top:48px;">
-        <div class="section-head center" style="margin-bottom:28px;">
-          <span class="section-kicker">VERIFIED MEETUP REVIEWS</span>
-          <h2>우리 동네 모임 실제 후기</h2>
-          <p>만 50세+ 본인확인을 마친 회원님들이 앱에서 직접 남긴 모임 소감입니다.</p>
-        </div>
-        <div id="live-reviews-container"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. 현재 열려 있는 우리 동네 모임 (실시간 연동) -->
+  <!-- 6. 현재 열려 있는 우리 동네 모임 (실시간 연동) -->
   <section id="live-clubs" class="block">
     <div class="container">
       <div class="section-head center">

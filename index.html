@@ -624,9 +624,9 @@
 
     .verify-list li {
       display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 15px 16px;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 18px;
       border-radius: 14px;
     }
 
@@ -641,31 +641,32 @@
     }
 
     .verify-mark {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       line-height: 1;
       flex-shrink: 0;
-      margin-top: 2px;
     }
 
     .verify-mark svg {
-      width: 13px;
-      height: 13px;
+      width: 26px;
+      height: 26px;
       display: block;
     }
 
     .verify-card.risk .verify-mark {
-      background: #F4DDD4;
-      color: #9A3B28;
+      background: #FCEAE4;
+      border: 1px solid #EAC7BC;
+      color: #A63B27;
     }
 
     .verify-card.safe .verify-mark {
-      background: #E8CF8E;
-      color: #162B20;
+      background: rgba(232, 207, 142, 0.16);
+      border: 1px solid rgba(232, 207, 142, 0.48);
+      color: #F2DB9C;
     }
 
     .verify-list strong {
@@ -2602,21 +2603,44 @@
           </div>
           <ul class="verify-list">
             <li>
-              <span class="verify-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+              <!-- 1. 신분 사칭(가짜 계정) 아이콘 -->
+              <span class="verify-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9.5" cy="8.5" r="3.5"/>
+                  <path d="M3.5 19.5c0-3.2 2.7-5.5 6-5.5 1.4 0 2.7.4 3.7 1.1"/>
+                  <circle cx="17.5" cy="15.5" r="4"/>
+                  <path d="M17.5 13.7v1.7M17.5 17.6h.01"/>
+                </svg>
+              </span>
               <div>
                 <strong>20~30대 사기 계정 즉시 입장</strong>
                 <span>나이 임의 선택 → 사칭·투자 권유 유입</span>
               </div>
             </li>
             <li>
-              <span class="verify-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+              <!-- 2. 정지 후 무한 재가입(순환) 아이콘 -->
+              <span class="verify-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36"/>
+                  <path d="M21 4v5h-5"/>
+                  <circle cx="12" cy="10" r="2.3"/>
+                  <path d="M8.5 16.5c.6-1.8 2-2.7 3.5-2.7s2.9.9 3.5 2.7"/>
+                </svg>
+              </span>
               <div>
                 <strong>정지돼도 몇 분 만에 재가입</strong>
                 <span>다른 계정으로 같은 어르신께 반복 접근</span>
               </div>
             </li>
             <li>
-              <span class="verify-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg></span>
+              <!-- 3. 피해 후 뒤늦은 사후 신고(지연 시계 + 경고) 아이콘 -->
+              <span class="verify-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="12" r="7.5"/>
+                  <path d="M11 8.2V12l2.6 1.8"/>
+                  <path d="M19.5 15.5v3.2M19.5 21h.01"/>
+                </svg>
+              </span>
               <div>
                 <strong>피해 후 뒷북 신고</strong>
                 <span>금전 피해 발생 뒤에야 사후 계정 정지</span>
@@ -2632,21 +2656,48 @@
           </div>
           <ul class="verify-list">
             <li>
-              <span class="verify-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <!-- 1. 출생연도·성별 자동 잠금(신분증 + 자물쇠) 아이콘 -->
+              <span class="verify-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="5" width="14" height="12" rx="2.5"/>
+                  <circle cx="8" cy="10.2" r="1.7"/>
+                  <path d="M5.8 14.2c.5-1 1.3-1.5 2.2-1.5s1.7.5 2.2 1.5"/>
+                  <line x1="12" y1="9.5" x2="14.5" y2="9.5"/>
+                  <line x1="12" y1="12.5" x2="14.5" y2="12.5"/>
+                  <rect x="14.5" y="14.5" width="7" height="6" rx="1.5" fill="rgba(242,219,156,0.2)"/>
+                  <path d="M16.2 14.5v-1.6a1.8 1.8 0 0 1 3.6 0v1.6"/>
+                </svg>
+              </span>
               <div>
                 <strong>출생연도·성별 자동 잠금</strong>
                 <span>PASS·문자 본인확인 · 50세 미만 자동 차단</span>
               </div>
             </li>
             <li>
-              <span class="verify-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <!-- 2. 불량 회원 입구 원천 차단(유저 차단 금지 링) 아이콘 -->
+              <span class="verify-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9.5" cy="8.5" r="3.5"/>
+                  <path d="M3.5 19.5c0-3.2 2.7-5.5 6-5.5 1.1 0 2.1.3 3 .8"/>
+                  <circle cx="17" cy="16" r="4.2"/>
+                  <line x1="14.1" y1="13.1" x2="19.9" y2="18.9"/>
+                </svg>
+              </span>
               <div>
                 <strong>불량 회원 재가입 원천 봉쇄</strong>
                 <span>1인 1계정 대조 · 정지 이력 입구 차단</span>
               </div>
             </li>
             <li>
-              <span class="verify-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <!-- 3. 실시간 AI 금융사기 경보(방패 + 실시간 경보 파동) 아이콘 -->
+              <span class="verify-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3.5 18.5 6v5.2c0 4.2-2.7 7.6-6.5 9.3-3.8-1.7-6.5-5.1-6.5-9.3V6L12 3.5Z"/>
+                  <path d="M12 8.2v4.3"/>
+                  <circle cx="12" cy="15.3" r="0.8" fill="currentColor"/>
+                  <path d="M2.5 9.5a7 7 0 0 0 0 5M21.5 9.5a7 7 0 0 1 0 5"/>
+                </svg>
+              </span>
               <div>
                 <strong>실시간 AI 금융사기 경보</strong>
                 <span>계좌·송금·투자 유도 즉시 안전 경고</span>

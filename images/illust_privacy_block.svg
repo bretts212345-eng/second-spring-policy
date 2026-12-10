@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
+  <defs>
+    <linearGradient id="bg1" x1="0" y1="0" x2="480" y2="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="100%" stop-color="#F1EAE0"/>
+    </linearGradient>
+    <linearGradient id="shield1" x1="240" y1="48" x2="240" y2="232" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#244B37"/>
+      <stop offset="100%" stop-color="#142E21"/>
+    </linearGradient>
+    <linearGradient id="gold1" x1="180" y1="40" x2="300" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D9BA73"/>
+      <stop offset="100%" stop-color="#A87E2D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 배경 -->
+  <rect width="480" height="280" rx="18" fill="url(#bg1)"/>
+  <circle cx="240" cy="146" r="108" fill="#E8E0D2" opacity="0.55"/>
+  <circle cx="240" cy="146" r="88" stroke="#B68D3A" stroke-width="1" stroke-dasharray="4 6" opacity="0.45"/>
+
+  <!-- 왼쪽: 주소록 지인 카드 (점선 차단 표현) -->
+  <g opacity="0.88">
+    <rect x="52" y="76" width="118" height="128" rx="16" fill="#FFFFFF" stroke="#DDD4C6" stroke-width="1.5"/>
+    <circle cx="111" cy="116" r="18" fill="#E9E2D7"/>
+    <path d="M84 166c0-14 12-24 27-24s27 10 27 24" fill="#E9E2D7"/>
+    <rect x="78" y="178" width="66" height="7" rx="3.5" fill="#E4DDD0"/>
+    <!-- 차단 링 -->
+    <circle cx="111" cy="140" r="32" fill="#FAF7F2" fill-opacity="0.72" stroke="#B85345" stroke-width="2.2"/>
+    <line x1="89" y1="118" x2="133" y2="162" stroke="#B85345" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+
+  <!-- 오른쪽: 평온한 동네 산책길 카드 -->
+  <g>
+    <rect x="310" y="76" width="118" height="128" rx="16" fill="#FFFFFF" stroke="#D7E2DA" stroke-width="1.5"/>
+    <clipPath id="parkClip">
+      <rect x="318" y="84" width="102" height="112" rx="11"/>
+    </clipPath>
+    <g clip-path="url(#parkClip)">
+      <rect x="318" y="84" width="102" height="112" fill="#EEF4EF"/>
+      <circle cx="394" cy="108" r="14" fill="#EBD7A4"/>
+      <path d="M318 164 Q358 134 420 156 L420 196 L318 196 Z" fill="#C9DCCE"/>
+      <path d="M318 176 Q372 156 420 174 L420 196 L318 196 Z" fill="#28523D"/>
+      <path d="M362 196 Q370 172 384 156" stroke="#FAF7F2" stroke-width="3.2" stroke-linecap="round"/>
+      <!-- 작은 나무 -->
+      <circle cx="344" cy="142" r="11" fill="#3D6B53"/>
+      <line x1="344" y1="150" x2="344" y2="164" stroke="#1A3A2A" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- 중앙 연결선 (양방향 차단 구분선) -->
+  <line x1="170" y1="140" x2="196" y2="140" stroke="#C5B9A5" stroke-width="1.8" stroke-dasharray="3 4"/>
+  <line x1="284" y1="140" x2="310" y2="140" stroke="#B68D3A" stroke-width="1.8"/>
+
+  <!-- 중앙: 딥그린·골드 보호 방패 -->
+  <path d="M240 52 L296 74 V134 C296 179 271 209 240 226 C209 209 184 179 184 134 V74 L240 52 Z" fill="url(#shield1)" stroke="url(#gold1)" stroke-width="2.8"/>
+  <path d="M240 65 L284 82 V132 C284 170 264 196 240 211 C216 196 196 170 196 132 V82 L240 65 Z" stroke="#D9BA73" stroke-width="1" stroke-opacity="0.45"/>
+
+  <!-- 방패 내부: 봄 잎사귀 + 자물쇠 핵심 심볼 -->
+  <rect x="223" y="132" width="34" height="28" rx="7" fill="url(#gold1)"/>
+  <path d="M230 132 V120 C230 113 234.5 109 240 109 C245.5 109 250 113 250 120 V132" stroke="#E8CF8E" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="240" cy="145" r="3.4" fill="#1A3A2A"/>
+  <line x1="240" y1="148" x2="240" y2="153" stroke="#1A3A2A" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- 미세 봄 잎 장식 -->
+  <path d="M240 82 C249 84 252 93 240 99 C228 93 231 84 240 82 Z" fill="#E8CF8E" opacity="0.88"/>
+</svg>

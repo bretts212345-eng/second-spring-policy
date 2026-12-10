@@ -138,6 +138,10 @@
     }
 
     .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       background: var(--forest);
       color: #FFFFFF !important;
       padding: 10px 18px;
@@ -146,6 +150,18 @@
       font-size: 14.5px;
       transition: background 0.18s ease, transform 0.15s ease;
       white-space: nowrap;
+    }
+
+    .gp-icon {
+      width: 19px;
+      height: 19px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .nav-cta .gp-icon {
+      width: 16px;
+      height: 16px;
     }
 
     .nav-cta:hover {
@@ -1149,6 +1165,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       background: #E8CF8E;
       color: #162B20;
       padding: 15px 22px;
@@ -1156,6 +1173,55 @@
       font-size: 16px;
       font-weight: 800;
       transition: background 0.18s ease, transform 0.15s ease;
+    }
+
+    .recruit-summary-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0 14px;
+    }
+
+    .recruit-summary-list li {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 16.5px;
+      color: #FFFFFF;
+      line-height: 1.55;
+    }
+
+    .recruit-summary-label {
+      display: inline-block;
+      min-width: 82px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #F4DE9F;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .recruit-note {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.68);
+      margin-bottom: 0 !important;
+    }
+
+    html.large-text .recruit-summary-list li {
+      font-size: 20px;
+    }
+
+    html.large-text .recruit-summary-label {
+      font-size: 16px;
+      min-width: 96px;
+    }
+
+    html.large-text .recruit-note {
+      font-size: 16.5px;
     }
 
     .btn-gold:hover {
@@ -2299,7 +2365,10 @@
         <a href="#live-clubs">열린 모임</a>
         <a href="#reviews">모임 후기</a>
         <button type="button" id="font-size-toggle" class="font-toggle-btn" aria-pressed="false">가+ 큰 글씨</button>
-        <a href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring" target="_blank" rel="noopener noreferrer" class="nav-cta">앱 다운로드</a>
+        <a href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring" target="_blank" rel="noopener noreferrer" class="nav-cta">
+          <svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.995.61-1.336z"/><path fill="#34A853" d="M17.305 8.488L13.793 12l-10.183-10.186c.385-.34.93-.45 1.46-.148l12.235 6.822z"/><path fill="#FBBC04" d="M20.66 10.358c1.12.625 1.12 2.659 0 3.284l-3.355 1.87L13.793 12l3.512-3.512 3.355 1.87z"/><path fill="#EA4335" d="M13.793 12l3.512 3.512-12.235 6.822c-.53.302-1.075.192-1.46-.148L13.793 12z"/></svg>
+          앱 다운로드
+        </a>
       </nav>
     </div>
   </header>
@@ -2328,7 +2397,10 @@
             부담 없이 동네 취미를 나누고, 원할 때만 천천히 가까워지세요.
           </p>
           <div class="hero-actions">
-            <a href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring" target="_blank" rel="noopener noreferrer" class="btn-primary">Google Play에서 다운로드</a>
+            <a href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.995.61-1.336z"/><path fill="#34A853" d="M17.305 8.488L13.793 12l-10.183-10.186c.385-.34.93-.45 1.46-.148l12.235 6.822z"/><path fill="#FBBC04" d="M20.66 10.358c1.12.625 1.12 2.659 0 3.284l-3.355 1.87L13.793 12l3.512-3.512 3.355 1.87z"/><path fill="#EA4335" d="M13.793 12l3.512 3.512-12.235 6.822c-.53.302-1.075.192-1.46-.148L13.793 12z"/></svg>
+              Google Play에서 다운로드
+            </a>
             <a href="#preview" class="btn-outline">1분 앱 체험해보기</a>
             <button type="button" class="btn-share js-share-site">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
@@ -2919,7 +2991,8 @@
           rel="noopener noreferrer"
           class="btn-primary"
         >
-          Google Play에서 앱 다운로드하고 참여하기
+          <svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.995.61-1.336z"/><path fill="#34A853" d="M17.305 8.488L13.793 12l-10.183-10.186c.385-.34.93-.45 1.46-.148l12.235 6.822z"/><path fill="#FBBC04" d="M20.66 10.358c1.12.625 1.12 2.659 0 3.284l-3.355 1.87L13.793 12l3.512-3.512 3.355 1.87z"/><path fill="#EA4335" d="M13.793 12l3.512 3.512-12.235 6.822c-.53.302-1.075.192-1.46-.148L13.793 12z"/></svg>
+          Google Play에서 앱 다운로드
         </a>
         <button type="button" class="btn-share js-share-site">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
@@ -2947,36 +3020,45 @@
     </div>
   </section>
 
-  <!-- 5. Google Play 다운로드 및 초기 모임 지원 CTA -->
+  <!-- 5. Google Play 다운로드 및 첫 모임 찻값 지원 이벤트 -->
   <section id="recruit" class="block">
     <div class="container">
       <div class="recruit-box">
         <div>
-          <span class="section-kicker">DOWNLOAD ON GOOGLE PLAY</span>
+          <span class="section-kicker">첫 모임 찻값 지원 이벤트</span>
           <div id="launch-support-counter" class="live-counter-pill">
-            1차 인증 달성 선착순 잔여 · 모임장 10/10명 · 참여자 40/40명
+            선착순 잔여 · 모임장 10/10명 · 참여자 40/40명
           </div>
-          <h2>지금 Google Play에서 설치하고<br />우리 동네 첫 모임을 시작해 보세요</h2>
-          <p><strong>4명 이상</strong>이 함께 모여 앱 내 <strong>참여 인원 전원 짧은 후기 + 현장 사진 1장</strong>을 인증해 주시면, 아직 보상을 받지 않은 회원에게 <strong>모임장 10,000원 상품권(선착순 10명) · 참여자 커피 기프티콘(선착순 40명, 2,000~3,000원 상당)</strong>을 검수 후 1~2영업일 내 후불 지급해 드립니다. (본인확인 1인 기준 모임장·참여자 통틀어 최초 1회 한정)</p>
-          <div class="recruit-perks">
-            <span class="recruit-perk">4명+ 모임 인증 · 모임장 1만 원권 (10명)</span>
-            <span class="recruit-perk">참여자 커피 쿠폰 (40명 · 1인 최초 1회)</span>
-            <span class="recruit-perk">가입비 · 일반 모임 이용료 무료</span>
-          </div>
+          <h2>우리 동네 첫 모임 열고<br />찻값 지원 받으세요</h2>
+          <ul class="recruit-summary-list">
+            <li>
+              <span class="recruit-summary-label">모임장</span>
+              <span><strong>10,000원 상품권</strong> (선착순 10명)</span>
+            </li>
+            <li>
+              <span class="recruit-summary-label">참여자</span>
+              <span><strong>커피 기프티콘</strong> (선착순 40명)</span>
+            </li>
+            <li>
+              <span class="recruit-summary-label">참여 방법</span>
+              <span>4명 이상 모여 앱에 <strong>짧은 후기 + 사진 1장</strong> 인증</span>
+            </li>
+          </ul>
+          <p class="recruit-note">※ 본인확인 1인 최초 1회 · 인증 확인 후 1~2영업일 내 지급</p>
         </div>
 
         <div class="recruit-panel">
-          <div class="recruit-panel-title">Google Play 무료 다운로드</div>
-          <p class="recruit-panel-desc">복잡한 사전 신청이나 가입비 없이 <strong>Google Play 스토어</strong>에서 바로 설치하고, 카카오 · 네이버 · Google 계정으로 3초 만에 시작하실 수 있습니다.</p>
+          <div class="recruit-panel-title">지금 바로 시작해 보세요</div>
+          <p class="recruit-panel-desc">가입비·모임 이용료 무료 · 3초 간편 시작</p>
           <a
             class="btn-gold"
             href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Google Play에서 무료 설치하기
+            <svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.995.61-1.336z"/><path fill="#34A853" d="M17.305 8.488L13.793 12l-10.183-10.186c.385-.34.93-.45 1.46-.148l12.235 6.822z"/><path fill="#FBBC04" d="M20.66 10.358c1.12.625 1.12 2.659 0 3.284l-3.355 1.87L13.793 12l3.512-3.512 3.355 1.87z"/><path fill="#EA4335" d="M13.793 12l3.512 3.512-12.235 6.822c-.53.302-1.075.192-1.46-.148L13.793 12z"/></svg>
+            Google Play에서 무료 설치
           </a>
-          <div class="recruit-mail">안드로이드 전용 · 문의: utilabs@utilabs.pro</div>
         </div>
       </div>
     </div>
@@ -3097,7 +3179,7 @@
       target="_blank"
       rel="noopener noreferrer"
     >
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.6c-.3.3-.5.8-.5 1.4v14c0 .6.2 1.1.5 1.4l.1.1 7.9-7.9v-.2L4.6 3.5l-.1.1zm10.5 10.6l-2.6-2.6v-.2l2.6-2.6.1.1 3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-.1-.1zM14.9 14.3L12.2 11.6 4.6 19.2c.3.3.8.3 1.4 0l8.9-4.9zm0-4.6L6 4.8c-.6-.3-1.1-.3-1.4 0l7.6 7.6 2.7-2.7z"/></svg>
+      <svg class="gp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.995.61-1.336z"/><path fill="#34A853" d="M17.305 8.488L13.793 12l-10.183-10.186c.385-.34.93-.45 1.46-.148l12.235 6.822z"/><path fill="#FBBC04" d="M20.66 10.358c1.12.625 1.12 2.659 0 3.284l-3.355 1.87L13.793 12l3.512-3.512 3.355 1.87z"/><path fill="#EA4335" d="M13.793 12l3.512 3.512-12.235 6.822c-.53.302-1.075.192-1.46-.148L13.793 12z"/></svg>
       Google Play 앱 다운로드
     </a>
     <button type="button" class="mobile-sticky-share js-share-site">
@@ -3221,7 +3303,7 @@
           if (!el) return;
           el.textContent =
             remHosts > 0 || remMembers > 0
-              ? '1차 인증 달성 선착순 잔여 · 모임장 ' +
+              ? '선착순 잔여 · 모임장 ' +
                 remHosts +
                 '/' +
                 MAX_HOSTS +
@@ -3230,7 +3312,7 @@
                 '/' +
                 MAX_MEMBERS +
                 '명'
-              : '1차 선착순 50명(모임장 10명 · 참여자 40명) 지원이 모두 마감되었습니다';
+              : '1차 선착순 50명 지원이 모두 마감되었습니다';
         })
         .catch(function () {});
 

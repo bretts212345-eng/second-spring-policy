@@ -1,61 +1,68 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 280" fill="none">
   <defs>
-    <linearGradient id="bg2" x1="0" y1="0" x2="480" y2="280" gradientUnits="userSpaceOnUse">
+    <linearGradient id="mbg" x1="0" y1="0" x2="480" y2="280" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FAF7F2"/>
       <stop offset="100%" stop-color="#EFE8DC"/>
     </linearGradient>
-    <linearGradient id="cupA" x1="165" y1="138" x2="225" y2="208" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#28523D"/>
-      <stop offset="100%" stop-color="#173325"/>
+    <linearGradient id="mgreen" x1="60" y1="54" x2="240" y2="226" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#254C38"/>
+      <stop offset="100%" stop-color="#153123"/>
     </linearGradient>
-    <linearGradient id="cupB" x1="255" y1="146" x2="315" y2="208" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#4A735E"/>
-      <stop offset="100%" stop-color="#2A4D3B"/>
-    </linearGradient>
-    <linearGradient id="gold2" x1="140" y1="60" x2="340" y2="220" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#DEC079"/>
-      <stop offset="100%" stop-color="#AD822D"/>
+    <linearGradient id="mgold" x1="200" y1="60" x2="410" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E1C27A"/>
+      <stop offset="100%" stop-color="#A87E2D"/>
     </linearGradient>
   </defs>
 
   <!-- 배경 -->
-  <rect width="480" height="280" rx="18" fill="url(#bg2)"/>
+  <rect width="480" height="280" rx="18" fill="url(#mbg)"/>
+  <circle cx="240" cy="140" r="108" fill="#E6E0D3" opacity="0.5"/>
 
-  <!-- 부드러운 아치형 봄 언덕 배경 -->
-  <path d="M98 222 C98 118 162 56 240 56 C318 56 382 118 382 222 Z" fill="#E7EFE9"/>
-  <circle cx="312" cy="108" r="22" fill="#F0DFB5"/>
+  <!-- 왼쪽 카드: 순수 단체 모임 모드 (ON - 활성) -->
+  <g>
+    <rect x="44" y="54" width="184" height="172" rx="20" fill="url(#mgreen)" stroke="url(#mgold)" stroke-width="2.2"/>
+    <!-- 상단 ON 스위치 -->
+    <rect x="164" y="72" width="46" height="24" rx="12" fill="url(#mgold)"/>
+    <circle cx="198" cy="84" r="8.5" fill="#173325"/>
 
-  <!-- 완만한 둘레길과 언덕 실루엣 -->
-  <path d="M104 198 Q186 156 276 184 Q332 200 378 176 L378 222 L104 222 Z" fill="#D1E1D5"/>
-  <path d="M104 210 Q218 176 378 206 L378 222 L104 222 Z" fill="#BBD1C1"/>
+    <!-- 단체 모임 3인 실루엣 -->
+    <circle cx="136" cy="126" r="15" fill="#F0D898"/>
+    <path d="M111 168 c0-13 11-22 25-22 s25 9 25 22" fill="#F0D898"/>
 
-  <!-- 배경 작은 파크골프 깃발 실루엣 -->
-  <line x1="336" y1="138" x2="336" y2="180" stroke="#1A3A2A" stroke-width="2" stroke-linecap="round" opacity="0.72"/>
-  <path d="M336 139 L356 146 L336 153 Z" fill="url(#gold2)"/>
+    <circle cx="96" cy="134" r="11.5" fill="#89AE99"/>
+    <path d="M77 168 c0-10 8-17 19-17 s19 7 19 17" fill="#89AE99" opacity="0.88"/>
 
-  <!-- 왼쪽 봄 가지 & 작은 꽃잎 -->
-  <path d="M116 144 Q138 122 158 106" stroke="#28523D" stroke-width="2.2" stroke-linecap="round"/>
-  <ellipse cx="144" cy="112" rx="8" ry="4" transform="rotate(-34 144 112)" fill="#4A735E"/>
-  <ellipse cx="132" cy="132" rx="8" ry="4" transform="rotate(24 132 132)" fill="#4A735E"/>
-  <circle cx="162" cy="102" r="5" fill="#E8B8BE"/>
-  <circle cx="155" cy="96" r="4" fill="#F2CFD3"/>
+    <circle cx="176" cy="134" r="11.5" fill="#89AE99"/>
+    <path d="M157 168 c0-10 8-17 19-17 s19 7 19 17" fill="#89AE99" opacity="0.88"/>
 
-  <!-- 원목 다과 쟁반 -->
-  <rect x="128" y="206" width="224" height="14" rx="7" fill="#D9C7AE"/>
-  <rect x="142" y="218" width="196" height="5" rx="2.5" fill="#C4B093"/>
+    <!-- 하단 깔끔한 바 2줄 -->
+    <rect x="76" y="186" width="120" height="7" rx="3.5" fill="#FFFFFF" opacity="0.85"/>
+    <rect x="96" y="200" width="80" height="5" rx="2.5" fill="#E8CF8E" opacity="0.72"/>
+  </g>
 
-  <!-- 왼쪽 전통 찻잔 -->
-  <path d="M164 144 H228 V176 C228 194 214 206 196 206 C178 206 164 194 164 176 Z" fill="url(#cupA)"/>
-  <ellipse cx="196" cy="144" rx="32" ry="6.5" fill="#3B6850" stroke="#D9BA73" stroke-width="1.4"/>
-  <path d="M228 156 C241 156 241 182 228 182" stroke="#1A3A2A" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- 오른쪽 카드: 1:1 연락·알림 선택 전환 (OFF 토글 가능 표현) -->
+  <g>
+    <rect x="252" y="54" width="184" height="172" rx="20" fill="#FFFFFF" stroke="#DBD1C2" stroke-width="1.8"/>
+    <!-- 상단 OFF 스위치 -->
+    <rect x="372" y="72" width="46" height="24" rx="12" fill="#E6DFD3"/>
+    <circle cx="384" cy="84" r="8.5" fill="#9AA59E"/>
 
-  <!-- 오른쪽 전통 찻잔 -->
-  <path d="M256 154 H314 V180 C314 195 301 206 285 206 C269 206 256 195 256 180 Z" fill="url(#cupB)"/>
-  <ellipse cx="285" cy="154" rx="29" ry="5.8" fill="#648F79" stroke="#D9BA73" stroke-width="1.3"/>
-  <path d="M314 164 C325 164 325 186 314 186" stroke="#2A4D3B" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- 1:1 대화 말풍선 + 알림 음소거(종) 심볼 -->
+    <rect x="280" y="110" width="76" height="44" rx="14" fill="#EEF4F0" stroke="#C5D5CA" stroke-width="1.5"/>
+    <line x1="296" y1="127" x2="340" y2="127" stroke="#6E8A7A" stroke-width="3" stroke-linecap="round"/>
+    <line x1="296" y1="138" x2="326" y2="138" stroke="#9DB3A6" stroke-width="3" stroke-linecap="round"/>
 
-  <!-- 골드 김(향기) 곡선 -->
-  <path d="M188 130 C183 118 194 110 189 98" stroke="url(#gold2)" stroke-width="2.2" stroke-linecap="round"/>
-  <path d="M204 128 C199 116 210 106 205 92" stroke="url(#gold2)" stroke-width="2.2" stroke-linecap="round" opacity="0.75"/>
-  <path d="M284 140 C279 128 290 120 285 108" stroke="url(#gold2)" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- 알림 OFF 종 아이콘 배지 -->
+    <circle cx="378" cy="144" r="24" fill="#FAF7F2" stroke="#D5C8B2" stroke-width="1.8"/>
+    <path d="M378 131 c-5 0-8.5 3.6-8.5 8.5 v4.5 l-2.2 2.5 h21.4 l-2.2-2.5 v-4.5 c0-4.9-3.5-8.5-8.5-8.5z" fill="#A69984"/>
+    <line x1="363" y1="129" x2="393" y2="159" stroke="#B85345" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- 하단 깔끔한 바 2줄 -->
+    <rect x="284" y="186" width="120" height="7" rx="3.5" fill="#D5CDC0"/>
+    <rect x="304" y="200" width="80" height="5" rx="2.5" fill="#E6DFD3"/>
+  </g>
+
+  <!-- 중앙 원터치 전환 배지 -->
+  <circle cx="240" cy="140" r="22" fill="#FFFFFF" stroke="url(#mgold)" stroke-width="2.4"/>
+  <path d="M231 135 h16 l-4-4 M249 145 h-16 l4 4" stroke="#1A3A2A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

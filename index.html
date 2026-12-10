@@ -1708,6 +1708,580 @@
         font-size: 17px;
       }
     }
+
+    /* 4. 인터랙티브 1분 앱 체험관 */
+    .demo-studio {
+      display: grid;
+      grid-template-columns: 1fr 390px;
+      gap: 44px;
+      align-items: start;
+    }
+
+    .demo-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .demo-step-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--ivory);
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 20px 22px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      font-family: inherit;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+    }
+
+    .demo-step-btn:hover {
+      border-color: var(--forest);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .demo-step-btn.active {
+      background: #FFFFFF;
+      border-color: var(--forest);
+      box-shadow: 0 12px 28px rgba(26, 58, 42, 0.1);
+    }
+
+    .demo-step-num {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .demo-step-btn.active .demo-step-num {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .demo-step-title {
+      display: block;
+      font-size: 17.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 5px;
+      line-height: 1.4;
+    }
+
+    .demo-step-desc {
+      display: block;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .demo-event-callout {
+      margin-top: 6px;
+      background: var(--gold-soft);
+      border: 1px solid rgba(182, 141, 58, 0.38);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-event-callout strong {
+      display: block;
+      font-size: 15px;
+      color: #65470E;
+      margin-bottom: 3px;
+    }
+
+    .demo-event-callout span {
+      font-size: 13.5px;
+      color: #7A5C22;
+      line-height: 1.5;
+    }
+
+    .demo-event-callout a {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--forest);
+      background: #FFFFFF;
+      border: 1px solid rgba(26, 58, 42, 0.22);
+      padding: 8px 13px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .demo-phone-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .demo-phone {
+      width: 100%;
+      max-width: 390px;
+      background: #17231C;
+      border-radius: 36px;
+      padding: 12px;
+      box-shadow: 0 24px 56px rgba(23, 35, 28, 0.22);
+    }
+
+    .demo-screen {
+      background: #FAF7F2;
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 600px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .demo-statusbar {
+      background: #FFFFFF;
+      padding: 10px 18px 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .demo-appbar {
+      background: #FFFFFF;
+      padding: 8px 16px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .demo-appbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Gowun Batang", serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .demo-appbar-brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+
+    .demo-appbar-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--forest-soft);
+      color: var(--forest);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .demo-body {
+      flex: 1;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .demo-scene {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .demo-scene.active {
+      display: flex;
+    }
+
+    .demo-card {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .demo-card.green {
+      background: #F1F8F3;
+      border-color: rgba(26, 58, 42, 0.25);
+    }
+
+    .demo-card.gold {
+      background: #FDF7E7;
+      border-color: rgba(182, 141, 58, 0.45);
+    }
+
+    .demo-card-head {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--forest);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .demo-card-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .demo-toggle-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .demo-mode-btn {
+      border: 1.5px solid var(--line);
+      background: #FFFFFF;
+      color: var(--ink-muted);
+      border-radius: 12px;
+      padding: 10px 8px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .demo-mode-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(26, 58, 42, 0.22);
+    }
+
+    .demo-mini-event {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #FDF6E3;
+      border: 1px solid rgba(182, 141, 58, 0.45);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: #6B4D12;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .demo-mini-event:hover {
+      background: #F9ECCB;
+    }
+
+    .demo-mini-event-pill {
+      background: #C99B3B;
+      color: #FFFFFF;
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .demo-action-btn {
+      width: 100%;
+      margin-top: 9px;
+      border: none;
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+
+    .demo-action-btn:hover {
+      background: var(--forest-mid);
+    }
+
+    .demo-action-btn.done {
+      background: #2E7D4F;
+      color: #FFFFFF;
+    }
+
+    .demo-action-btn.soft {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid rgba(26, 58, 42, 0.2);
+    }
+
+    .demo-action-btn.soft.done {
+      background: #2E7D4F;
+      color: #FFFFFF;
+      border-color: #2E7D4F;
+    }
+
+    .demo-action-btn.danger {
+      background: #B83227;
+    }
+
+    .demo-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .demo-subtab {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .demo-subtab.active {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .demo-subpanel {
+      display: none;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .demo-subpanel.active {
+      display: flex;
+    }
+
+    .demo-post {
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 11px 12px;
+    }
+
+    .demo-post-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--forest-soft);
+      color: var(--forest);
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .demo-post-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .demo-post-text {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      line-height: 1.48;
+    }
+
+    .demo-chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-height: 140px;
+    }
+
+    .demo-bubble {
+      max-width: 86%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 12.8px;
+      line-height: 1.48;
+    }
+
+    .demo-bubble.other {
+      align-self: flex-start;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .demo-bubble.me {
+      align-self: flex-end;
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .demo-bubble.risk {
+      align-self: flex-start;
+      background: #FFF3F2;
+      border: 1.5px solid #E05A4F;
+      color: #7D1B14;
+    }
+
+    .demo-scam-alert {
+      display: none;
+      background: #B83227;
+      color: #FFFFFF;
+      border-radius: 14px;
+      padding: 12px 13px;
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
+    .demo-scam-alert.show {
+      display: block;
+    }
+
+    .demo-scam-alert strong {
+      display: block;
+      font-size: 13.5px;
+      margin-bottom: 4px;
+    }
+
+    .demo-privacy-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .demo-privacy-row.hidden-contact {
+      display: none;
+    }
+
+    .demo-photo-box {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 146px;
+      background: #E5E0D6;
+      margin-top: 8px;
+    }
+
+    .demo-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: blur(11px);
+      transform: scale(1.08);
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .demo-photo-box.revealed img {
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    .demo-photo-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(23, 35, 28, 0.28);
+      transition: opacity 0.3s ease;
+    }
+
+    .demo-photo-box.revealed .demo-photo-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .demo-photo-pill {
+      background: rgba(23, 35, 28, 0.86);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+    }
+
+    .demo-bottombar {
+      background: #FFFFFF;
+      border-top: 1px solid var(--line);
+      padding: 8px 6px 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      text-align: center;
+      gap: 2px;
+    }
+
+    .demo-bottombar.five-tabs {
+      grid-template-columns: repeat(5, 1fr);
+    }
+
+    .demo-tab-item {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .demo-tab-item.active {
+      color: var(--forest);
+    }
+
+    .demo-phone-hint {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    @media (max-width: 960px) {
+      .demo-studio {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    html.large-text .demo-step-title {
+      font-size: 21px;
+    }
+
+    html.large-text .demo-step-desc,
+    html.large-text .demo-event-callout strong,
+    html.large-text .demo-phone-hint {
+      font-size: 18px;
+    }
+
+    html.large-text .demo-event-callout span {
+      font-size: 16.5px;
+    }
   </style>
 </head>
 <body>
@@ -1721,7 +2295,7 @@
       <nav class="nav-menu" aria-label="주요 메뉴">
         <a href="#verification">무엇이 다른가</a>
         <a href="#features">안심 기능</a>
-        <a href="#preview">앱 미리보기</a>
+        <a href="#preview">앱 직접 체험</a>
         <a href="#live-clubs">열린 모임</a>
         <a href="#reviews">모임 후기</a>
         <button type="button" id="font-size-toggle" class="font-toggle-btn" aria-pressed="false">가+ 큰 글씨</button>
@@ -1755,7 +2329,7 @@
           </p>
           <div class="hero-actions">
             <a href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring" target="_blank" rel="noopener noreferrer" class="btn-primary">Google Play에서 다운로드</a>
-            <a href="#preview" class="btn-outline">앱 화면 둘러보기</a>
+            <a href="#preview" class="btn-outline">1분 앱 체험해보기</a>
             <button type="button" class="btn-share js-share-site">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
               지인에게 공유
@@ -2066,58 +2640,257 @@
     </div>
   </section>
 
-  <!-- 4. 실제 앱 화면 미리보기 -->
+  <!-- 4. 직접 눌러보는 1분 앱 체험관 -->
   <section id="preview" class="block block-white">
     <div class="container">
       <div class="section-head center">
-        <span class="section-kicker">APP PREVIEW</span>
-        <h2>큰 글씨와 직관적인 화면,<br />어르신 눈높이에 꼭 맞췄습니다</h2>
-        <p>복잡한 메뉴 없이 4개의 핵심 흐름으로 누구나 3분 안에 익숙해집니다.</p>
+        <span class="section-kicker">INTERACTIVE APP EXPERIENCE</span>
+        <h2>설치 전에 직접 눌러보는<br />두번째 봄 1분 체험관</h2>
+        <p>아래 기능을 고르거나 스마트폰 화면 안의 버튼을 직접 눌러보세요. 단체 취미 모임부터 원할 때만 켜는 1:1 만남, 지인 차단, AI 금융사기 경보까지 바로 체험할 수 있습니다.</p>
       </div>
 
-      <div class="screens-grid">
-        <div class="screen-item">
-          <div class="phone-frame">
-            <img src="./screenshots/01_login.png" alt="두번째 봄 간편 로그인 화면" loading="lazy" />
-          </div>
-          <div>
-            <div class="screen-step">STEP 01</div>
-            <h3>3초 간편 시작</h3>
-            <p>카카오 · 네이버 · Google 중 평소 쓰시는 계정으로 비밀번호 없이 시작합니다.</p>
+      <div class="demo-studio">
+        <!-- 왼쪽: 4가지 체험 시나리오 선택 -->
+        <div class="demo-controls" role="tablist" aria-label="두번째 봄 핵심 기능 체험 선택">
+          <button type="button" class="demo-step-btn active" data-demo-scene="mode" role="tab" aria-selected="true">
+            <span class="demo-step-num">01</span>
+            <span>
+              <span class="demo-step-title">단체 모임 ↔ 1:1 만남 원터치 전환</span>
+              <span class="demo-step-desc">부담 없이 모임만 즐길 땐 3탭으로, 원할 땐 1:1 이웃 소통까지 5탭으로 바뀌는 화면을 직접 눌러보세요.</span>
+            </span>
+          </button>
+
+          <button type="button" class="demo-step-btn" data-demo-scene="community" role="tab" aria-selected="false">
+            <span class="demo-step-num">02</span>
+            <span>
+              <span class="demo-step-title">동네 모임 커뮤니티 (게시판 · 만남 · 단체방)</span>
+              <span class="demo-step-desc">자유 게시판 가입 인사, 소규모 만남 일정 참여 신청, 모임 단체 대화방을 직접 체험해 보세요.</span>
+            </span>
+          </button>
+
+          <button type="button" class="demo-step-btn" data-demo-scene="privacy" role="tab" aria-selected="false">
+            <span class="demo-step-num">03</span>
+            <span>
+              <span class="demo-step-title">연락처 지인 차단 &amp; 얼굴 흐림 보호</span>
+              <span class="demo-step-desc">주소록 지인이 즉시 숨겨지고, 내가 수락한 분에게만 얼굴이 선명하게 열리는 안심 보호를 확인하세요.</span>
+            </span>
+          </button>
+
+          <button type="button" class="demo-step-btn" data-demo-scene="scam" role="tab" aria-selected="false">
+            <span class="demo-step-num">04</span>
+            <span>
+              <span class="demo-step-title">실시간 AI 금융사기 경보</span>
+              <span class="demo-step-desc">대화 중 계좌번호·송금·투자 권유가 감지되면 즉시 작동하는 안전 경보와 신고·차단을 시험해 보세요.</span>
+            </span>
+          </button>
+
+          <div class="demo-event-callout">
+            <div>
+              <strong>🎁 첫 모임 찻값 지원 이벤트 진행 중</strong>
+              <span>4명 이상 모임 인증 시 모임장 1만 원권 · 참여자 커피 쿠폰 지원 (선착순 50명)</span>
+            </div>
+            <a href="#recruit">이벤트 자세히 보기 →</a>
           </div>
         </div>
 
-        <div class="screen-item">
-          <div class="phone-frame">
-            <img src="./screenshots/02_onboarding.png" alt="두번째 봄 본인확인 및 지인 차단 화면" loading="lazy" />
-          </div>
-          <div>
-            <div class="screen-step">STEP 02</div>
-            <h3>본인확인 &amp; 지인 차단</h3>
-            <p>휴대폰 본인인증과 만 50세+ 연령 확인, 연락처 지인 안심 차단까지 한 번에 마칩니다.</p>
-          </div>
-        </div>
+        <!-- 오른쪽: 실제 반응하는 스마트폰 모형 -->
+        <div class="demo-phone-wrap">
+          <div class="demo-phone">
+            <div class="demo-screen">
+              <div class="demo-statusbar">
+                <span>9:41</span>
+                <span>두번째 봄 · 직접 체험 중</span>
+                <span>100%</span>
+              </div>
+              <div class="demo-appbar">
+                <span class="demo-appbar-brand">
+                  <img src="./images/app_icon.png" alt="" />
+                  두번째 봄
+                </span>
+                <span id="demo-appbar-badge" class="demo-appbar-badge">🌿 순수 모임 3탭</span>
+              </div>
 
-        <div class="screen-item">
-          <div class="phone-frame">
-            <img src="./screenshots/03_clubs.png" alt="두번째 봄 동네 취미 모임 목록 화면" loading="lazy" />
-          </div>
-          <div>
-            <div class="screen-step">STEP 03</div>
-            <h3>내 동네 취미 모임 찾기</h3>
-            <p>원터치 ‘순수 모임만 참여’ 3탭 모드와 내 동네 우선 정렬·검색으로 가까운 모임을 쉽게 찾습니다.</p>
-          </div>
-        </div>
+              <div class="demo-body">
+                <!-- 체험 1: 단체 모임 ↔ 1:1 만남 원터치 전환 -->
+                <div class="demo-scene active" data-scene-panel="mode">
+                  <div class="demo-card green">
+                    <div class="demo-card-head">
+                      <span id="demo-mode-title">🌿 순수 모임 전용 모드</span>
+                      <span>원터치 전환</span>
+                    </div>
+                    <p id="demo-mode-desc" class="demo-card-sub">
+                      1:1 개인 연락·호감 메뉴가 숨겨져 [동네 모임 · 모임 대화 · 내 정보] 3탭으로 편안하게 이용합니다.
+                    </p>
+                    <div class="demo-toggle-pair">
+                      <button type="button" id="demo-btn-pure" class="demo-mode-btn active">🌿 순수 모임만</button>
+                      <button type="button" id="demo-btn-both" class="demo-mode-btn">🌸 인연 + 모임 모두</button>
+                    </div>
+                  </div>
 
-        <div class="screen-item">
-          <div class="phone-frame">
-            <img src="./screenshots/04_community.png" alt="두번째 봄 모임 커뮤니티 자유 게시판 화면" loading="lazy" />
+                  <a href="#recruit" class="demo-mini-event">
+                    <span>🎁 1차 선착순 50명 · 모임 찻값 지원</span>
+                    <span class="demo-mini-event-pill">자세히</span>
+                  </a>
+
+                  <!-- 1:1 만남 ON 시 노출되는 이웃 카드 -->
+                  <div id="demo-1on1-card" class="demo-card gold" style="display:none;">
+                    <div class="demo-card-head">
+                      <span>🌸 동네 이웃 1:1 소통 활성화됨</span>
+                      <span>서초구 반포동</span>
+                    </div>
+                    <p class="demo-card-sub">
+                      <strong>김정수님 · 만 61세</strong> · #걷기·둘레길 #전통차<br />
+                      “주말마다 양재천을 걷습니다. 차 한 잔 나눌 편안한 이웃을 찾아요.”
+                    </p>
+                    <button type="button" id="demo-send-like-btn" class="demo-action-btn">🌸 반가운 인사(호감) 보내보기</button>
+                  </div>
+
+                  <!-- 기본 동네 모임 카드 -->
+                  <div class="demo-card">
+                    <div class="demo-card-head">
+                      <span>🌿 양재천 산책 &amp; 전통차 모임</span>
+                      <span>5/6명</span>
+                    </div>
+                    <p class="demo-card-sub">
+                      📍 서초구 반포·양재 · 매주 토요일 오전 10:30<br />
+                      자유 게시판과 소규모 만남 일정으로 부담 없이 어울리는 동네 모임입니다.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- 체험 2: 동네 모임 커뮤니티 (게시판 · 만남 일정 · 단체방) -->
+                <div class="demo-scene" data-scene-panel="community">
+                  <div class="demo-card" style="padding:10px 12px;">
+                    <div class="demo-card-head" style="margin-bottom:2px;">
+                      <span>양재천 산책 &amp; 전통차 모임</span>
+                      <span>#차/커피</span>
+                    </div>
+                    <p class="demo-card-sub">서초구 반포·양재 · 구성원 5명 활동 중</p>
+                  </div>
+
+                  <div class="demo-subtabs">
+                    <button type="button" class="demo-subtab active" data-comm-tab="board">📋 게시판</button>
+                    <button type="button" class="demo-subtab" data-comm-tab="meetup">📅 만남 일정</button>
+                    <button type="button" class="demo-subtab" data-comm-tab="chat">💬 단체방</button>
+                  </div>
+
+                  <div class="demo-subpanel active" data-comm-panel="board">
+                    <div id="demo-board-list" style="display:flex;flex-direction:column;gap:8px;">
+                      <div class="demo-post">
+                        <span class="demo-post-tag">가입인사</span>
+                        <div class="demo-post-title">안녕하세요, 서초동에 사는 60대 이웃입니다</div>
+                        <div class="demo-post-text">같이 걷고 차 한 잔 나눌 동네 친구 찾고 있었어요. 잘 부탁드립니다!</div>
+                      </div>
+                      <div class="demo-post">
+                        <span class="demo-post-tag">일상</span>
+                        <div class="demo-post-title">오늘 아침 양재천 산책로 공기가 참 맑네요</div>
+                        <div class="demo-post-text">토요일 모임 때 뵙고 인사 나눠요 :)</div>
+                      </div>
+                    </div>
+                    <button type="button" id="demo-add-post-btn" class="demo-action-btn">✍️ 자유 게시판에 가입 인사 써보기</button>
+                  </div>
+
+                  <div class="demo-subpanel" data-comm-panel="meetup">
+                    <div class="demo-card">
+                      <div class="demo-card-head">
+                        <span>토요일 오전 산책 &amp; 대추차</span>
+                        <span id="demo-meetup-count">4 / 6명</span>
+                      </div>
+                      <p class="demo-card-sub">
+                        📅 이번 주 토요일 오전 10:30<br />
+                        🏠 양재천 메타세쿼이아길 입구 찻집<br />
+                        편한 운동화 신고 가볍게 나오세요. 첫 참여자도 환영합니다!
+                      </p>
+                      <button type="button" id="demo-join-meetup-btn" class="demo-action-btn">📅 이 소규모 만남 참여 신청하기</button>
+                    </div>
+                  </div>
+
+                  <div class="demo-subpanel" data-comm-panel="chat">
+                    <div id="demo-group-chat-log" class="demo-chat-log">
+                      <div class="demo-bubble other"><strong>모임장 이선생:</strong> 반갑습니다! 토요일 10시 30분 입구 찻집에서 봬요 ☕</div>
+                      <div class="demo-bubble other"><strong>박영희님:</strong> 네, 저도 꼭 나가겠습니다!</div>
+                    </div>
+                    <button type="button" id="demo-group-reply-btn" class="demo-action-btn soft">💬 "저도 토요일에 뵙겠습니다! 😊" 보내기</button>
+                  </div>
+                </div>
+
+                <!-- 체험 3: 연락처 지인 차단 & 얼굴 흐림 보호 -->
+                <div class="demo-scene" data-scene-panel="privacy">
+                  <div class="demo-card green">
+                    <div class="demo-card-head">
+                      <span>🚫 휴대폰 연락처 지인 안심 차단</span>
+                      <span id="demo-block-status">꺼짐</span>
+                    </div>
+                    <p class="demo-card-sub">아래 버튼을 눌러 주소록 지인이 어떻게 숨겨지는지 확인해 보세요.</p>
+                    <button type="button" id="demo-toggle-block-btn" class="demo-action-btn">🚫 연락처 지인 차단 켜기</button>
+                  </div>
+
+                  <div id="demo-acquaintance-row" class="demo-privacy-row" style="background:#FFF8F6;border-color:#E7BDB3;">
+                    <span><strong>김과장 (옛 직장 지인)</strong><br /><small style="color:#9B3D2B;">내 휴대폰 주소록에 저장된 번호</small></span>
+                    <span style="font-size:12px;font-weight:700;color:#B83227;">노출 중</span>
+                  </div>
+
+                  <div id="demo-blocked-banner" class="demo-card green" style="display:none;padding:10px 12px;">
+                    <div class="demo-card-sub" style="color:var(--forest);font-weight:700;">
+                      ✅ 주소록 지인 1명이 양방향 숨김 처리되었습니다. 상대방 화면에서도 내 프로필이 보이지 않습니다.
+                    </div>
+                  </div>
+
+                  <div class="demo-card">
+                    <div class="demo-card-head">
+                      <span>🔒 얼굴 사진 흐림 보호</span>
+                      <span id="demo-blur-status">보호 중</span>
+                    </div>
+                    <div id="demo-photo-box" class="demo-photo-box">
+                      <img src="./images/calm_senior_cafe.jpg" alt="동네 이웃 프로필 사진 예시" />
+                      <div class="demo-photo-overlay">
+                        <span class="demo-photo-pill">🔒 흐림 보호 중 · 수락 시 선명 공개</span>
+                      </div>
+                    </div>
+                    <button type="button" id="demo-toggle-blur-btn" class="demo-action-btn soft">👀 내가 수락하고 얼굴 선명하게 보기</button>
+                  </div>
+                </div>
+
+                <!-- 체험 4: 실시간 AI 금융사기 경보 -->
+                <div class="demo-scene" data-scene-panel="scam">
+                  <div class="demo-card" style="padding:10px 12px;">
+                    <div class="demo-card-head" style="margin-bottom:2px;">
+                      <span>🛡️ 안심 대화방 · AI 보호 작동 중</span>
+                      <span>실시간 감시</span>
+                    </div>
+                    <p class="demo-card-sub">아래 의심 메시지 버튼을 눌러 경보 작동을 직접 확인해 보세요.</p>
+                  </div>
+
+                  <div id="demo-scam-log" class="demo-chat-log" style="min-height:110px;">
+                    <div class="demo-bubble other">안녕하세요, 동네 산책 좋아하신다니 반갑습니다.</div>
+                  </div>
+
+                  <div id="demo-scam-alert" class="demo-scam-alert">
+                    <strong>🚨 AI 금융사기 주의 경보 작동!</strong>
+                    계좌번호·송금·투자 권유가 감지되었습니다. 어떤 경우에도 돈을 보내지 마시고 즉시 차단해 주세요.
+                    <button type="button" id="demo-scam-report-btn" class="demo-action-btn danger" style="margin-top:8px;">즉시 신고 · 영구 차단하기</button>
+                  </div>
+
+                  <div style="display:flex;flex-direction:column;gap:7px;">
+                    <button type="button" class="demo-action-btn soft js-scam-test" data-scam-msg="급한 일이 생겨서 그러는데 계좌번호로 50만 원만 잠깐 송금해 주실 수 있나요?">
+                      💳 "계좌번호 · 50만 원 송금 요구" 시험해보기
+                    </button>
+                    <button type="button" class="demo-action-btn soft js-scam-test" data-scam-msg="원금 보장되는 코인 투자 모임이 있는데 외부 링크로 들어오세요.">
+                      📈 "코인 투자 · 외부 링크 유도" 시험해보기
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 실시간 전환되는 하단 앱 탭 바 -->
+              <div id="demo-bottombar" class="demo-bottombar" aria-label="체험 앱 하단 메뉴">
+                <div class="demo-tab-item active"><span>☕</span><span>동네 모임</span></div>
+                <div class="demo-tab-item"><span>💬</span><span>모임 대화</span></div>
+                <div class="demo-tab-item"><span>👤</span><span>내 정보</span></div>
+              </div>
+            </div>
           </div>
-          <div>
-            <div class="screen-step">STEP 04</div>
-            <h3>모임 커뮤니티 · 소규모 만남</h3>
-            <p>모임 안 자유 게시판·댓글로 인사를 나누고, 만남 일정과 모임 단체 대화방으로 함께 어울려요.</p>
-          </div>
+          <div class="demo-phone-hint">👆 위 스마트폰 화면 안의 버튼도 직접 눌러보세요</div>
         </div>
       </div>
     </div>
@@ -2628,6 +3401,239 @@
       document.querySelectorAll('.js-share-site').forEach(function (btn) {
         btn.addEventListener('click', shareSecondSpring);
       });
+
+      // 6. 직접 눌러보는 1분 앱 체험관 인터랙션
+      const stepBtns = document.querySelectorAll('.demo-step-btn');
+      const scenePanels = document.querySelectorAll('.demo-scene');
+      const appbarBadge = document.getElementById('demo-appbar-badge');
+      const bottombar = document.getElementById('demo-bottombar');
+      let demoPureMode = true;
+
+      function renderBottomBar() {
+        if (!bottombar) return;
+        if (demoPureMode) {
+          bottombar.classList.remove('five-tabs');
+          bottombar.innerHTML =
+            '<div class="demo-tab-item active"><span>☕</span><span>동네 모임</span></div>' +
+            '<div class="demo-tab-item"><span>💬</span><span>모임 대화</span></div>' +
+            '<div class="demo-tab-item"><span>👤</span><span>내 정보</span></div>';
+        } else {
+          bottombar.classList.add('five-tabs');
+          bottombar.innerHTML =
+            '<div class="demo-tab-item active"><span>👥</span><span>동네 이웃</span></div>' +
+            '<div class="demo-tab-item"><span>☕</span><span>동네 모임</span></div>' +
+            '<div class="demo-tab-item"><span>💚</span><span>호감</span></div>' +
+            '<div class="demo-tab-item"><span>💬</span><span>안심 대화</span></div>' +
+            '<div class="demo-tab-item"><span>👤</span><span>내 정보</span></div>';
+        }
+      }
+
+      const sceneBadgeMap = {
+        mode: function () {
+          return demoPureMode ? '🌿 순수 모임 3탭' : '🌸 인연+모임 5탭';
+        },
+        community: function () {
+          return '📋 모임 커뮤니티';
+        },
+        privacy: function () {
+          return '🔒 안심 프라이버시';
+        },
+        scam: function () {
+          return '🛡️ AI 사기 경보 ON';
+        },
+      };
+
+      let activeScene = 'mode';
+      function switchDemoScene(name) {
+        activeScene = name;
+        stepBtns.forEach(function (b) {
+          const isMatch = b.getAttribute('data-demo-scene') === name;
+          b.classList.toggle('active', isMatch);
+          b.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+        });
+        scenePanels.forEach(function (p) {
+          p.classList.toggle('active', p.getAttribute('data-scene-panel') === name);
+        });
+        if (appbarBadge && sceneBadgeMap[name]) {
+          appbarBadge.textContent = sceneBadgeMap[name]();
+        }
+      }
+
+      stepBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchDemoScene(btn.getAttribute('data-demo-scene') || 'mode');
+        });
+      });
+
+      // 체험 1: 순수 모임만 ↔ 인연 + 모임 모두
+      const btnPure = document.getElementById('demo-btn-pure');
+      const btnBoth = document.getElementById('demo-btn-both');
+      const modeTitle = document.getElementById('demo-mode-title');
+      const modeDesc = document.getElementById('demo-mode-desc');
+      const card1on1 = document.getElementById('demo-1on1-card');
+
+      function applyDemoMode(isPure) {
+        demoPureMode = isPure;
+        if (btnPure) btnPure.classList.toggle('active', isPure);
+        if (btnBoth) btnBoth.classList.toggle('active', !isPure);
+        if (modeTitle) {
+          modeTitle.textContent = isPure
+            ? '🌿 순수 모임 전용 모드'
+            : '🌸 인연 + 모임 모두 사용 중';
+        }
+        if (modeDesc) {
+          modeDesc.textContent = isPure
+            ? '1:1 개인 연락·호감 메뉴가 숨겨져 [동네 모임 · 모임 대화 · 내 정보] 3탭으로 편안하게 이용합니다.'
+            : '동네 모임은 물론, 비슷한 취향의 이웃과 1:1 호감·안심 대화까지 5탭으로 함께 이용합니다.';
+        }
+        if (card1on1) {
+          card1on1.style.display = isPure ? 'none' : 'block';
+        }
+        renderBottomBar();
+        if (activeScene === 'mode' && appbarBadge) {
+          appbarBadge.textContent = sceneBadgeMap.mode();
+        }
+      }
+
+      if (btnPure) btnPure.addEventListener('click', function () { applyDemoMode(true); });
+      if (btnBoth) btnBoth.addEventListener('click', function () { applyDemoMode(false); });
+
+      const sendLikeBtn = document.getElementById('demo-send-like-btn');
+      if (sendLikeBtn) {
+        sendLikeBtn.addEventListener('click', function () {
+          const sent = sendLikeBtn.classList.toggle('done');
+          sendLikeBtn.textContent = sent
+            ? '✅ 인사를 보냈어요! 수락하면 1:1 대화가 열립니다'
+            : '🌸 반가운 인사(호감) 보내보기';
+        });
+      }
+
+      // 체험 2: 커뮤니티 서브탭 (게시판 / 만남 일정 / 단체방)
+      const commTabs = document.querySelectorAll('.demo-subtab');
+      const commPanels = document.querySelectorAll('.demo-subpanel');
+      commTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.getAttribute('data-comm-tab');
+          commTabs.forEach(function (t) { t.classList.toggle('active', t === tab); });
+          commPanels.forEach(function (p) {
+            p.classList.toggle('active', p.getAttribute('data-comm-panel') === target);
+          });
+        });
+      });
+
+      const addPostBtn = document.getElementById('demo-add-post-btn');
+      const boardList = document.getElementById('demo-board-list');
+      let demoPostAdded = false;
+      if (addPostBtn && boardList) {
+        addPostBtn.addEventListener('click', function () {
+          if (demoPostAdded) return;
+          demoPostAdded = true;
+          const postEl = document.createElement('div');
+          postEl.className = 'demo-post';
+          postEl.style.borderColor = '#1A3A2A';
+          postEl.innerHTML =
+            '<span class="demo-post-tag">가입인사 · 방금</span>' +
+            '<div class="demo-post-title">안녕하세요! 새로 들어왔습니다 😊</div>' +
+            '<div class="demo-post-text">동네에서 좋은 분들과 함께 걷고 싶어요. 반갑습니다!</div>';
+          boardList.prepend(postEl);
+          addPostBtn.classList.add('done');
+          addPostBtn.textContent = '✅ 자유 게시판에 내 인사글이 등록되었습니다!';
+        });
+      }
+
+      const joinMeetupBtn = document.getElementById('demo-join-meetup-btn');
+      const meetupCount = document.getElementById('demo-meetup-count');
+      let demoJoinedMeetup = false;
+      if (joinMeetupBtn && meetupCount) {
+        joinMeetupBtn.addEventListener('click', function () {
+          demoJoinedMeetup = !demoJoinedMeetup;
+          meetupCount.textContent = demoJoinedMeetup ? '5 / 6명' : '4 / 6명';
+          joinMeetupBtn.classList.toggle('done', demoJoinedMeetup);
+          joinMeetupBtn.textContent = demoJoinedMeetup
+            ? '✅ 참여 신청 완료! (다시 누르면 취소)'
+            : '📅 이 소규모 만남 참여 신청하기';
+        });
+      }
+
+      const groupReplyBtn = document.getElementById('demo-group-reply-btn');
+      const groupChatLog = document.getElementById('demo-group-chat-log');
+      let demoReplied = false;
+      if (groupReplyBtn && groupChatLog) {
+        groupReplyBtn.addEventListener('click', function () {
+          if (demoReplied) return;
+          demoReplied = true;
+          const b = document.createElement('div');
+          b.className = 'demo-bubble me';
+          b.textContent = '저도 토요일에 뵙겠습니다! 😊';
+          groupChatLog.appendChild(b);
+          groupReplyBtn.classList.add('done');
+          groupReplyBtn.textContent = '✅ 단체 대화방에 인사를 보냈어요!';
+        });
+      }
+
+      // 체험 3: 연락처 지인 차단 & 얼굴 흐림 보호
+      const toggleBlockBtn = document.getElementById('demo-toggle-block-btn');
+      const blockStatus = document.getElementById('demo-block-status');
+      const acquaintanceRow = document.getElementById('demo-acquaintance-row');
+      const blockedBanner = document.getElementById('demo-blocked-banner');
+      let demoBlocked = false;
+      if (toggleBlockBtn) {
+        toggleBlockBtn.addEventListener('click', function () {
+          demoBlocked = !demoBlocked;
+          if (blockStatus) blockStatus.textContent = demoBlocked ? '보호 ON' : '꺼짐';
+          if (acquaintanceRow) acquaintanceRow.classList.toggle('hidden-contact', demoBlocked);
+          if (blockedBanner) blockedBanner.style.display = demoBlocked ? 'block' : 'none';
+          toggleBlockBtn.classList.toggle('done', demoBlocked);
+          toggleBlockBtn.textContent = demoBlocked
+            ? '✅ 지인 차단 켜짐 (다시 누르면 해제)'
+            : '🚫 연락처 지인 차단 켜기';
+        });
+      }
+
+      const toggleBlurBtn = document.getElementById('demo-toggle-blur-btn');
+      const photoBox = document.getElementById('demo-photo-box');
+      const blurStatus = document.getElementById('demo-blur-status');
+      let demoRevealed = false;
+      if (toggleBlurBtn && photoBox) {
+        toggleBlurBtn.addEventListener('click', function () {
+          demoRevealed = !demoRevealed;
+          photoBox.classList.toggle('revealed', demoRevealed);
+          if (blurStatus) blurStatus.textContent = demoRevealed ? '수락 후 공개' : '보호 중';
+          toggleBlurBtn.classList.toggle('done', demoRevealed);
+          toggleBlurBtn.textContent = demoRevealed
+            ? '🔒 다시 흐림 보호로 가리기'
+            : '👀 내가 수락하고 얼굴 선명하게 보기';
+        });
+      }
+
+      // 체험 4: AI 금융사기 경보
+      const scamLog = document.getElementById('demo-scam-log');
+      const scamAlert = document.getElementById('demo-scam-alert');
+      const scamReportBtn = document.getElementById('demo-scam-report-btn');
+      document.querySelectorAll('.js-scam-test').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const msg = btn.getAttribute('data-scam-msg') || '';
+          if (scamLog) {
+            scamLog.innerHTML =
+              '<div class="demo-bubble other">안녕하세요, 동네 산책 좋아하신다니 반갑습니다.</div>' +
+              '<div class="demo-bubble risk">' +
+              escapeHtml(msg) +
+              '</div>';
+          }
+          if (scamAlert) scamAlert.classList.add('show');
+          if (scamReportBtn) {
+            scamReportBtn.classList.remove('done');
+            scamReportBtn.textContent = '즉시 신고 · 영구 차단하기';
+          }
+        });
+      });
+
+      if (scamReportBtn) {
+        scamReportBtn.addEventListener('click', function () {
+          scamReportBtn.classList.add('done');
+          scamReportBtn.textContent = '🛡️ 신고 및 영구 차단이 완료되었습니다';
+        });
+      }
     })();
   </script>
 </body>

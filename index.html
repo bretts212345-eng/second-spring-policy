@@ -153,6 +153,102 @@
       transform: translateY(-1px);
     }
 
+    .font-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      background: var(--paper);
+      color: var(--forest);
+      border: 1.5px solid var(--forest);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+    }
+
+    .font-toggle-btn:hover {
+      background: var(--forest-soft);
+    }
+
+    .font-toggle-btn[aria-pressed="true"] {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .btn-share {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1.5px solid rgba(26, 58, 42, 0.2);
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-share:hover {
+      background: #DFEAE3;
+      border-color: var(--forest);
+      transform: translateY(-1px);
+    }
+
+    .btn-share svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* 5070 큰 글씨 모드 */
+    html.large-text body {
+      font-size: 19px;
+      line-height: 1.78;
+    }
+
+    html.large-text .hero-lead,
+    html.large-text .section-head p,
+    html.large-text .spread-body > p,
+    html.large-text .recruit-box p {
+      font-size: 19.5px;
+      line-height: 1.78;
+    }
+
+    html.large-text .empathy-quote,
+    html.large-text .club-card-title,
+    html.large-text details.faq-item summary {
+      font-size: 20.5px;
+    }
+
+    html.large-text .empathy-answer p,
+    html.large-text .verify-list span,
+    html.large-text .feature-list span,
+    html.large-text .screen-item p,
+    html.large-text .faq-answer,
+    html.large-text .club-card-meta,
+    html.large-text .review-text,
+    html.large-text .compare-table td,
+    html.large-text .recruit-panel-desc {
+      font-size: 17.5px;
+      line-height: 1.75;
+    }
+
+    html.large-text .empathy-answer strong,
+    html.large-text .verify-list strong,
+    html.large-text .feature-list strong,
+    html.large-text .screen-item h3 {
+      font-size: 19px;
+    }
+
     /* 히어로 섹션 (에디토리얼 풀-프레임) */
     .hero {
       padding: 36px 0 72px;
@@ -1222,6 +1318,152 @@
       color: rgba(255, 255, 255, 0.56);
     }
 
+    /* 4-A. 현재 열려 있는 우리 동네 모임 (실시간) */
+    .live-clubs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .live-club-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .live-club-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--forest);
+    }
+
+    .club-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .club-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .club-tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--forest-soft);
+      color: var(--forest);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .club-tag.dong {
+      background: var(--gold-soft);
+      color: #6B4F14;
+    }
+
+    .club-members-pill {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--forest);
+      background: #F4F7F5;
+      border: 1px solid rgba(26, 58, 42, 0.14);
+      padding: 5px 11px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .club-card-title {
+      font-family: "Gowun Batang", serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .club-card-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .club-card-meta div {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    .club-card-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .club-card-link:hover {
+      color: var(--forest-mid);
+      text-decoration: underline;
+    }
+
+    .live-clubs-footer {
+      margin-top: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* 모바일 하단 고정 바 (5070 원터치 UX) */
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    /* 공유 완료 토스트 */
+    .share-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 88px;
+      transform: translateX(-50%) translateY(16px);
+      background: #17231C;
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+      padding: 13px 22px;
+      border-radius: 999px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 120;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .share-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     /* 반응형 (태블릿 & 모바일) */
     @media (max-width: 960px) {
       .empathy-grid {
@@ -1240,6 +1482,9 @@
       .screens-grid {
         grid-template-columns: repeat(2, 1fr);
       }
+      .live-clubs-grid {
+        grid-template-columns: 1fr;
+      }
       .pricing-grid {
         grid-template-columns: 1fr;
       }
@@ -1253,8 +1498,23 @@
     }
 
     @media (max-width: 720px) {
+      .header-inner {
+        padding: 12px 16px;
+        gap: 10px;
+      }
+      .nav-menu {
+        gap: 8px;
+      }
       .nav-menu a:not(.nav-cta) {
         display: none;
+      }
+      .nav-cta {
+        padding: 8px 13px;
+        font-size: 13.5px;
+      }
+      .font-toggle-btn {
+        padding: 7px 11px;
+        font-size: 13px;
       }
       .hero {
         padding: 20px 0 48px;
@@ -1288,6 +1548,59 @@
         grid-template-columns: 1fr 1fr;
         gap: 16px;
       }
+      .mobile-sticky-bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 95;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        box-shadow: 0 -8px 24px rgba(26, 58, 42, 0.08);
+      }
+      .mobile-sticky-download {
+        flex: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: var(--forest);
+        color: #FFFFFF;
+        padding: 14px 16px;
+        border-radius: 13px;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .mobile-sticky-share {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        background: var(--forest-soft);
+        color: var(--forest);
+        border: 1.5px solid rgba(26, 58, 42, 0.22);
+        padding: 14px 16px;
+        border-radius: 13px;
+        font-family: inherit;
+        font-size: 15.5px;
+        font-weight: 700;
+        cursor: pointer;
+        white-space: nowrap;
+      }
+      .mobile-sticky-bar svg {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+      }
+      footer {
+        padding-bottom: 104px;
+      }
     }
   </style>
 </head>
@@ -1303,7 +1616,9 @@
         <a href="#verification">본인확인·안전</a>
         <a href="#features">안심 기능</a>
         <a href="#preview">앱 미리보기</a>
+        <a href="#live-clubs">열린 모임</a>
         <a href="#reviews">모임 후기</a>
+        <button type="button" id="font-size-toggle" class="font-toggle-btn" aria-pressed="false">가+ 큰 글씨</button>
         <a href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring" target="_blank" rel="noopener noreferrer" class="nav-cta">앱 다운로드</a>
       </nav>
     </div>
@@ -1335,6 +1650,10 @@
           <div class="hero-actions">
             <a href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring" target="_blank" rel="noopener noreferrer" class="btn-primary">Google Play에서 다운로드</a>
             <a href="#preview" class="btn-outline">앱 화면 둘러보기</a>
+            <button type="button" class="btn-share js-share-site">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+              지인에게 공유
+            </button>
           </div>
           <div class="hero-meta">
             <span>
@@ -1698,6 +2017,39 @@
     </div>
   </section>
 
+  <!-- 4-A. 현재 열려 있는 우리 동네 모임 (실시간 연동) -->
+  <section id="live-clubs" class="block">
+    <div class="container">
+      <div class="section-head center">
+        <span class="section-kicker">LIVE NEIGHBORHOOD CLUBS</span>
+        <h2>현재 열려 있는 우리 동네 모임</h2>
+        <p>지금 두번째 봄 앱에서 동네 이웃들이 함께하고 있는 실제 모임입니다. 앱을 설치하면 바로 참여하거나 우리 동네 새 모임을 열 수 있어요.</p>
+      </div>
+
+      <div id="live-clubs-container">
+        <div class="reviews-empty">
+          <h3>우리 동네 취미 모임을 불러오는 중입니다</h3>
+          <p>두번째 봄 앱에서 걷기·파크골프·전통차·여행 등 16가지 취미별 동네 모임을 바로 만나보실 수 있습니다.</p>
+        </div>
+      </div>
+
+      <div class="live-clubs-footer">
+        <a
+          href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary"
+        >
+          Google Play에서 앱 다운로드하고 참여하기
+        </a>
+        <button type="button" class="btn-share js-share-site">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+          동네 친구에게 소개하기
+        </button>
+      </div>
+    </div>
+  </section>
+
   <!-- 4-B. 우리 동네 모임 실제 후기 (앱 내 작성 후기 실시간 연동) -->
   <section id="reviews" class="block block-sand">
     <div class="container">
@@ -1858,6 +2210,26 @@
     </div>
   </footer>
 
+  <!-- 모바일 하단 고정 바 (5070 원터치 다운로드 & 지인 공유) -->
+  <div class="mobile-sticky-bar" role="region" aria-label="빠른 다운로드 및 공유">
+    <a
+      class="mobile-sticky-download"
+      href="https://play.google.com/store/apps/details?id=com.utilabs.second_spring"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.5 3.6c-.3.3-.5.8-.5 1.4v14c0 .6.2 1.1.5 1.4l.1.1 7.9-7.9v-.2L4.6 3.5l-.1.1zm10.5 10.6l-2.6-2.6v-.2l2.6-2.6.1.1 3.1 1.8c.9.5.9 1.3 0 1.8l-3.1 1.8-.1-.1zM14.9 14.3L12.2 11.6 4.6 19.2c.3.3.8.3 1.4 0l8.9-4.9zm0-4.6L6 4.8c-.6-.3-1.1-.3-1.4 0l7.6 7.6 2.7-2.7z"/></svg>
+      Google Play 앱 다운로드
+    </a>
+    <button type="button" class="mobile-sticky-share js-share-site">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      공유
+    </button>
+  </div>
+
+  <!-- 공유 완료 토스트 -->
+  <div id="share-toast" class="share-toast" role="status" aria-live="polite"></div>
+
   <script>
     (function () {
       const SUPABASE_URL = 'https://cekqiziktpsadtibumxo.supabase.co';
@@ -1982,6 +2354,169 @@
               : '1차 선착순 50명(모임장 10명 · 참여자 40명) 지원이 모두 마감되었습니다';
         })
         .catch(function () {});
+
+      // 3. 현재 열려 있는 우리 동네 모임 실시간 로드 (순수 취미 모임 우선)
+      const PLAY_STORE_URL =
+        'https://play.google.com/store/apps/details?id=com.utilabs.second_spring';
+
+      fetch(
+        SUPABASE_URL +
+          '/rest/v1/hobby_clubs?select=id,title,category,dong,meeting_date_text,location_name,max_members,is_closed,club_participants(count)&atmosphere=eq.pure_hobby_only&is_archived=eq.false&is_closed=eq.false&order=created_at.desc&limit=6',
+        { headers }
+      )
+        .then(function (res) {
+          return res.ok ? res.json() : [];
+        })
+        .then(function (rows) {
+          const container = document.getElementById('live-clubs-container');
+          if (!container || !Array.isArray(rows) || rows.length === 0) return;
+
+          const cards = rows
+            .map(function (c) {
+              const count =
+                Array.isArray(c.club_participants) && c.club_participants[0]
+                  ? Number(c.club_participants[0].count) || 1
+                  : 1;
+              const max = Number(c.max_members) || 6;
+              const category = escapeHtml(c.category || '동네 모임');
+              const dong = escapeHtml(c.dong || '우리 동네');
+              const title = escapeHtml(c.title || '');
+              const dateText = escapeHtml(c.meeting_date_text || '일정 협의');
+              const locText = escapeHtml(c.location_name || '앱 내 모임 공지 확인');
+
+              return (
+                '<article class="live-club-card">' +
+                '<div>' +
+                '<div class="club-card-top">' +
+                '<div class="club-tags">' +
+                '<span class="club-tag">#' +
+                category +
+                '</span>' +
+                '<span class="club-tag dong">📍 ' +
+                dong +
+                '</span>' +
+                '</div>' +
+                '<span class="club-members-pill">' +
+                count +
+                ' / ' +
+                max +
+                '명 참여 중</span>' +
+                '</div>' +
+                '<h3 class="club-card-title" style="margin-top:14px;">' +
+                title +
+                '</h3>' +
+                '<div class="club-card-meta" style="margin-top:12px;">' +
+                '<div><span aria-hidden="true">📅</span><span>' +
+                dateText +
+                '</span></div>' +
+                '<div><span aria-hidden="true">🏠</span><span>' +
+                locText +
+                '</span></div>' +
+                '</div>' +
+                '</div>' +
+                '<a class="club-card-link" href="' +
+                PLAY_STORE_URL +
+                '" target="_blank" rel="noopener noreferrer">' +
+                '<span>앱에서 게시판 · 만남 일정 보기</span>' +
+                '<span aria-hidden="true">→</span>' +
+                '</a>' +
+                '</article>'
+              );
+            })
+            .join('');
+
+          container.innerHTML = '<div class="live-clubs-grid">' + cards + '</div>';
+        })
+        .catch(function () {});
+
+      // 4. 5070 큰 글씨 보기 토글 (설정 자동 기억)
+      const fontBtn = document.getElementById('font-size-toggle');
+      function applyLargeText(enabled) {
+        document.documentElement.classList.toggle('large-text', enabled);
+        if (fontBtn) {
+          fontBtn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
+          fontBtn.textContent = enabled ? '가- 기본 글씨' : '가+ 큰 글씨';
+        }
+      }
+      try {
+        if (localStorage.getItem('ss_large_text') === '1') {
+          applyLargeText(true);
+        }
+      } catch (e) {}
+
+      if (fontBtn) {
+        fontBtn.addEventListener('click', function () {
+          const next = !document.documentElement.classList.contains('large-text');
+          applyLargeText(next);
+          try {
+            localStorage.setItem('ss_large_text', next ? '1' : '0');
+          } catch (e) {}
+        });
+      }
+
+      // 5. 동네 친구에게 공유하기 (모바일 네이티브 공유 + 링크 복사 폴백)
+      const toastEl = document.getElementById('share-toast');
+      let toastTimer = null;
+      function showShareToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.classList.remove('show');
+        }, 3200);
+      }
+
+      function copyFallback(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showShareToast('홈페이지 주소가 복사되었습니다. 카카오톡에 붙여넣기 해보세요!');
+        } catch (e) {
+          showShareToast('주소: https://secondspring.utilabs.pro/');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function shareSecondSpring() {
+        const shareUrl = 'https://secondspring.utilabs.pro/';
+        const shareTitle = '두번째 봄 — 만 50세 이상 우리 동네 취미 모임';
+        const shareText =
+          '지인 걱정 없이 우리 동네 5070 이웃들과 걷기·파크골프·전통차 모임을 나누는 "두번째 봄"을 소개합니다.';
+
+        if (navigator.share) {
+          navigator
+            .share({ title: shareTitle, text: shareText, url: shareUrl })
+            .catch(function (err) {
+              if (err && err.name !== 'AbortError') {
+                copyFallback(shareUrl);
+              }
+            });
+          return;
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(shareUrl)
+            .then(function () {
+              showShareToast('홈페이지 주소가 복사되었습니다. 카카오톡에 붙여넣기 해보세요!');
+            })
+            .catch(function () {
+              copyFallback(shareUrl);
+            });
+          return;
+        }
+        copyFallback(shareUrl);
+      }
+
+      document.querySelectorAll('.js-share-site').forEach(function (btn) {
+        btn.addEventListener('click', shareSecondSpring);
+      });
     })();
   </script>
 </body>
